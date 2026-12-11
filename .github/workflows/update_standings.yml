@@ -1,8 +1,9 @@
 # ==============================================================================
 # 日本プロスポーツ9大リーグ 順位データ毎日深夜自動更新ワークフロー
 # - 実行タイミング：毎日 日本時間 03:00（UTC 18:00）＋ 手動実行（workflow_dispatch）
-# - 維持費0円構成：GitHub Publicリポジトリ ＋ GitHub Actions ＋ Cloudflare Pages
-# - 安全設計：data/standings_data.json に実際の差分がある場合のみ commit & push
+# - 維持費0円構成：GitHub Publicリポジトリ ＋ GitHub Actions ＋ Cloudflare Pages / GitHub Pages
+# - 安全設計：data/standings_data.json / data/fallback_data.js に差分がある場合のみ
+#             自動 commit & push および Cloudflare Pages へ自動デプロイ
 # ==============================================================================
 name: Update Sports Standings Daily
 
@@ -56,9 +57,11 @@ jobs:
           python -c "import json; json.load(open('data/standings_data.json', encoding='utf-8')); json.load(open('data/teams_master.json', encoding='utf-8')); print('JSON integrity OK')"
 
       - name: 差分がある場合のみ自動コミット＆プッシュ
+        id: commit
         run: |
           if git diff --quiet data/standings_data.json data/fallback_data.js; then
             echo "data/standings_data.json および data/fallback_data.js に差分がないためコミットをスキップします。"
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -67,3 +70,12 @@ jobs:
           git add data/standings_data.json data/fallback_data.js
           git commit -m "chore(standings): 順位データ自動更新 (${JST_DATE})"
           git push
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Cloudflare Pages（pref-sports-standings）へ自動デプロイ
+        if: steps.commit.outputs.has_changes == 'true' || github.event_name == 'workflow_dispatch'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=pref-sports-standings --branch=main
