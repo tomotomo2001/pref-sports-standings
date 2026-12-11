@@ -118,5 +118,32 @@
   <!-- file:// 直開き時のCORS回避用フォールバックデータ（通常http/https時はfetchを優先） -->
   <script src="./data/fallback_data.js"></script>
   <script src="./app.js"></script>
+  
+  <script>
+  (function() {
+    function sendHeight() {
+      // コンテンツ全体の正確な高さを取得
+      const height = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      );
+      window.parent.postMessage(
+        { type: 'resize-standings-iframe', height: height },
+        '*'
+      );
+    }
+
+    // 初回読み込み時・画像やフォント読み込み完了時・ウィンドウ幅変更時に送信
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+
+    // 地域切替ドロップダウンなどで中身が変わった瞬間も自動検知して送信
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(sendHeight).observe(document.body);
+    }
+  })();
+</script>
+
+  
 </body>
 </html>
