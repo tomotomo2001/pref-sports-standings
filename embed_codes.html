@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>47都道府県別 Jimdo埋め込みコード一覧（iframe生成）｜日本プロスポーツ9大リーグ</title>
+  <!--
+    ==========================================================================
+    47都道府県別 Jimdo「ウィジェット / HTML」貼り付け用 <iframe> コード一覧ページ
+    役割：
+    - Cloudflare Pages等で公開したURLを1か所入力するだけで、
+      47都道府県すべての埋め込み用 <iframe> コードを一括生成＆ワンクリックコピーできます。
+    ==========================================================================
+  -->
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --navy: #0f2744;
+      --primary: #1d4ed8;
+      --accent: #ea580c;
+      --border: #d5e0ec;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #091a30, #0f2744);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header h1 { margin: 0 0 4px; font-size: 20px; }
+    .header p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .config-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 39, 68, 0.06);
+    }
+    .config-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 820px) { .config-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .config-grid { grid-template-columns: 1fr; } }
+
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .region-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .region-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .region-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    .pref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 480px) { .pref-grid { grid-template-columns: 1fr; } }
+
+    .pref-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(15, 39, 68, 0.05);
+    }
+    .pref-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pref-name { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .pref-code { font-size: 11px; color: var(--muted); font-family: Consolas, monospace; margin-left: 4px; }
+    .team-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #9a3412;
+    }
+    .team-badge.zero { background: #e2e8f0; color: #475569; }
+    .code-box {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      resize: none;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-copy {
+      flex: 1;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #1e40af; }
+    .btn-copy.copied { background: #15803d; }
+    .btn-preview {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>📋 47都道府県別 Jimdo埋め込み用 &lt;iframe&gt; コード一覧</h1>
+        <p>Cloudflare Pagesの公開URLを入力すると、全47都道府県ページに貼るだけの埋め込みコードを自動生成します。</p>
+      </div>
+      <nav class="nav-links">
+        <a href="./index.html?pref=tochigi">📊 ウィジェット本体</a>
+        <a href="./admin.html">🛠️ 手動更新アシスタント</a>
+      </nav>
+    </header>
+
+    <section class="config-card">
+      <div class="config-grid">
+        <label class="field">
+          <span>公開ベースURL（Cloudflare Pages等のURLに書き換えてください）</span>
+          <input id="embBaseUrl" type="text" value="https://your-project-name.pages.dev" />
+        </label>
+        <label class="field">
+          <span>iframe 高さ（px）</span>
+          <input id="embHeight" type="number" min="480" max="1600" step="20" value="780" />
+        </label>
+        <label class="field">
+          <span>初期フィルター</span>
+          <select id="embFilter">
+            <option value="local" selected>地元チームがある競技のみ</option>
+            <option value="all">全9競技を表示</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>地域切替プルダウン</span>
+          <select id="embLock">
+            <option value="1" selected>非表示（その県専用に固定）</option>
+            <option value="0">表示（読者が他県も閲覧可）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-bar">
+        <div id="embRegionTabs" class="region-tabs"></div>
+        <input id="embSearch" type="text" placeholder="都道府県名・コードで絞り込み（例：栃木、tochigi）" style="max-width:290px;" />
+      </div>
+    </section>
+
+    <main id="embPrefGrid" class="pref-grid"></main>
+  </div>
+
+  <!-- file:// 直開き時でも都道府県別の地元チーム数を自動表示するためのフォールバック読込 -->
+  <script src="./data/fallback_data.js"></script>
+  <script>
+    "use strict";
+
+    // 47都道府県マスター（ローカルfile://閲覧時でも100%動作するよう内蔵）
+    const PREFECTURES = [
+      { code: "hokkaido", name: "北海道", region: "北海道・東北" },
+      { code: "aomori", name: "青森県", region: "北海道・東北" },
+      { code: "iwate", name: "岩手県", region: "北海道・東北" },
+      { code: "miyagi", name: "宮城県", region: "北海道・東北" },
+      { code: "akita", name: "秋田県", region: "北海道・東北" },
+      { code: "yamagata", name: "山形県", region: "北海道・東北" },
+      { code: "fukushima", name: "福島県", region: "北海道・東北" },
+      { code: "ibaraki", name: "茨城県", region: "関東" },
+      { code: "tochigi", name: "栃木県", region: "関東" },
+      { code: "gunma", name: "群馬県", region: "関東" },
+      { code: "saitama", name: "埼玉県", region: "関東" },
+      { code: "chiba", name: "千葉県", region: "関東" },
+      { code: "tokyo", name: "東京都", region: "関東" },
+      { code: "kanagawa", name: "神奈川県", region: "関東" },
+      { code: "niigata", name: "新潟県", region: "中部" },
+      { code: "toyama", name: "富山県", region: "中部" },
+      { code: "ishikawa", name: "石川県", region: "中部" },
+      { code: "fukui", name: "福井県", region: "中部" },
+      { code: "yamanashi", name: "山梨県", region: "中部" },
+      { code: "nagano", name: "長野県", region: "中部" },
+      { code: "gifu", name: "岐阜県", region: "中部" },
+      { code: "shizuoka", name: "静岡県", region: "中部" },
+      { code: "aichi", name: "愛知県", region: "中部" },
+      { code: "mie", name: "三重県", region: "近畿" },
+      { code: "shiga", name: "滋賀県", region: "近畿" },
+      { code: "kyoto", name: "京都府", region: "近畿" },
+      { code: "osaka", name: "大阪府", region: "近畿" },
+      { code: "hyogo", name: "兵庫県", region: "近畿" },
+      { code: "nara", name: "奈良県", region: "近畿" },
+      { code: "wakayama", name: "和歌山県", region: "近畿" },
+      { code: "tottori", name: "鳥取県", region: "中国・四国" },
+      { code: "shimane", name: "島根県", region: "中国・四国" },
+      { code: "okayama", name: "岡山県", region: "中国・四国" },
+      { code: "hiroshima", name: "広島県", region: "中国・四国" },
+      { code: "yamaguchi", name: "山口県", region: "中国・四国" },
+      { code: "tokushima", name: "徳島県", region: "中国・四国" },
+      { code: "kagawa", name: "香川県", region: "中国・四国" },
+      { code: "ehime", name: "愛媛県", region: "中国・四国" },
+      { code: "kochi", name: "高知県", region: "中国・四国" },
+      { code: "fukuoka", name: "福岡県", region: "九州・沖縄" },
+      { code: "saga", name: "佐賀県", region: "九州・沖縄" },
+      { code: "nagasaki", name: "長崎県", region: "九州・沖縄" },
+      { code: "kumamoto", name: "熊本県", region: "九州・沖縄" },
+      { code: "oita", name: "大分県", region: "九州・沖縄" },
+      { code: "miyazaki", name: "宮崎県", region: "九州・沖縄" },
+      { code: "kagoshima", name: "鹿児島県", region: "九州・沖縄" },
+      { code: "okinawa", name: "沖縄県", region: "九州・沖縄" }
+    ];
+
+    const REGIONS = ["すべて", "北海道・東北", "関東", "中部", "近畿", "中国・四国", "九州・沖縄"];
+
+    const dom = {
+      baseUrl: document.getElementById("embBaseUrl"),
+      height: document.getElementById("embHeight"),
+      filter: document.getElementById("embFilter"),
+      lock: document.getElementById("embLock"),
+      regionTabs: document.getElementById("embRegionTabs"),
+      search: document.getElementById("embSearch"),
+      grid: document.getElementById("embPrefGrid")
+    };
+
+    let selectedRegion = "すべて";
+    let teamCountByPref = {};
+
+    // HTTP上で開いている場合は現在の公開URLをベースURLへ自動補完
+    if (window.location.protocol.startsWith("http")) {
+      const base = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "");
+      dom.baseUrl.value = base;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function buildEmbedCode(pref) {
+      const base = dom.baseUrl.value.trim().replace(/\/+$/, "");
+      const height = Math.max(400, Number(dom.height.value) || 780);
+      const filter = dom.filter.value;
+      const lock = dom.lock.value;
+      const params = new URLSearchParams({ pref: pref.code, filter });
+      if (lock === "1") params.set("lock", "1");
+      const srcUrl = `${base}/index.html?${params.toString()}`;
+      return `<iframe src="${srcUrl}" title="${pref.name} プロスポーツ順位表" width="100%" height="${height}" style="border:0; border-radius:12px; width:100%; max-width:100%;" loading="lazy"></iframe>`;
+    }
+
+    function renderRegions() {
+      dom.regionTabs.innerHTML = REGIONS.map((r) =>
+        `<button type="button" class="region-btn${r === selectedRegion ? " active" : ""}" data-region="${r}">${r}</button>`
+      ).join("");
+      dom.regionTabs.querySelectorAll(".region-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedRegion = btn.dataset.region;
+          renderRegions();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const q = dom.search.value.trim().toLowerCase();
+      const filtered = PREFECTURES.filter((p) => {
+        if (selectedRegion !== "すべて" && p.region !== selectedRegion) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !p.code.includes(q)) return false;
+        return true;
+      });
+
+      dom.grid.innerHTML = filtered.map((p) => {
+        const code = buildEmbedCode(p);
+        const cnt = teamCountByPref[p.code];
+        const badgeHtml = cnt !== undefined
+          ? `<span class="team-badge${cnt === 0 ? " zero" : ""}">地元 ${cnt}チーム</span>`
+          : `<span class="team-badge zero">${escapeHtml(p.region)}</span>`;
+        return `
+          <article class="pref-card">
+            <div class="pref-head">
+              <div>
+                <span class="pref-name">${escapeHtml(p.name)}</span>
+                <span class="pref-code">?pref=${escapeHtml(p.code)}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <textarea class="code-box" readonly>${escapeHtml(code)}</textarea>
+            <div class="card-actions">
+              <button type="button" class="btn-copy" data-code="${escapeHtml(code)}">📋 埋め込みコードをコピー</button>
+              <a class="btn-preview" href="./index.html?pref=${encodeURIComponent(p.code)}" target="_blank" rel="noopener">プレビュー ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      dom.grid.querySelectorAll(".btn-copy").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.closest(".pref-card").querySelector(".code-box").value;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "✅ コピーしました！";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.textContent = "📋 埋め込みコードをコピー";
+              btn.classList.remove("copied");
+            }, 1800);
+          } catch (_) {
+            const ta = btn.closest(".pref-card").querySelector(".code-box");
+            ta.select();
+            document.execCommand("copy");
+          }
+        });
+      });
+    }
+
+    async function loadTeamCounts() {
+      let master = null;
+      const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+      if (isHttp) {
+        try {
+          const res = await fetch("./data/teams_master.json", { cache: "no-cache" });
+          if (res.ok) master = await res.json();
+        } catch (_) {}
+      }
+      if (!master && window.PSS_FALLBACK_MASTER) {
+        master = window.PSS_FALLBACK_MASTER;
+      }
+      if (!master) return;
+
+      const counts = {};
+      PREFECTURES.forEach((p) => { counts[p.code] = 0; });
+      (master.teams || []).forEach((t) => {
+        if (counts[t.pref] !== undefined) counts[t.pref] += 1;
+      });
+      teamCountByPref = counts;
+      renderGrid();
+    }
+
+    [dom.baseUrl, dom.height, dom.filter, dom.lock, dom.search].forEach((el) => {
+      el.addEventListener("input", renderGrid);
+      el.addEventListener("change", renderGrid);
+    });
+
+    renderRegions();
+    renderGrid();
+    loadTeamCounts();
+  </script>
+</body>
+</html>

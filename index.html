@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本プロスポーツ9大リーグ順位表＆地元チーム自動ハイライト</title>
+  <!--
+    ==========================================================================
+    日本プロスポーツ9大リーグ順位表＆地元チーム自動ハイライトウィジェット
+    対象：47都道府県別 地域スポーツメディア（social-present.com / Jimdo埋め込み用）
+
+    【URLパラメータ仕様】
+    - ?pref=tochigi      : 対象都道府県コード（47都道府県すべて対応）
+    - ?filter=local|all  : 初期フィルター指定（省略時は地元チームがある場合はlocal推奨、0件時はall）
+    - ?lock=1            : 都道府県切替プルダウンを非表示にして固定埋め込み表示
+    - ?league=jleague    : 初期表示する競技IDを明示指定（省略時は地元チームがある競技を自動選択）
+    ==========================================================================
+  -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="pssApp" class="pss-root">
+    <!-- =======================================================================
+         ▼ 1. ウィジェットヘッダー（タイトル・都道府県表示・順位データ更新日）
+    ======================================================================= -->
+    <header class="pss-header">
+      <div class="pss-header-main">
+        <div class="pss-title-wrap">
+          <span class="pss-kicker">日本プロスポーツ 9大リーグ最新順位表</span>
+          <h1 id="pssTitle" class="pss-title">地元プロチーム現在地＆順位表</h1>
+        </div>
+
+        <div class="pss-header-meta">
+          <!-- ヘッダー右上：standings_data.json の updated_at を自動表示 -->
+          <div id="pssUpdatedAt" class="pss-updated-badge">順位データ更新日：読込中...</div>
+
+          <!-- 都道府県切替（?lock=1 指定時は非表示にして埋め込み専用化） -->
+          <label id="pssPrefPickerWrap" class="pss-pref-picker">
+            <span>地域切替：</span>
+            <select id="pssPrefSelect" aria-label="表示する都道府県を選択"></select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         ▼ 2. 地元プロチーム現在地まとめカード（表の上部に一発表示）
+    ======================================================================= -->
+    <section id="pssLocalSummary" class="pss-summary-section" aria-label="地元プロチーム現在地まとめ">
+      <div class="pss-summary-head">
+        <h2 id="pssSummaryTitle" class="pss-summary-title">📍 地元プロチーム現在地まとめ</h2>
+        <span id="pssSummaryCount" class="pss-summary-count">0チーム</span>
+      </div>
+      <div id="pssSummaryGrid" class="pss-summary-grid">
+        <div class="pss-loading">順位データを読み込んでいます...</div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ▼ 3. 表示フィルター＆9大競技タブ・ディビジョン切替バー
+    ======================================================================= -->
+    <section class="pss-controls-section" aria-label="競技・フィルター切替">
+      <div class="pss-filter-row">
+        <!-- ワンタップフィルタースイッチ -->
+        <div class="pss-filter-switch" role="group" aria-label="表示競技フィルター">
+          <button id="pssFilterLocalBtn" class="pss-filter-btn active" type="button">
+            ★ 地元チームがある競技のみ
+          </button>
+          <button id="pssFilterAllBtn" class="pss-filter-btn" type="button">
+            全9競技を表示
+          </button>
+        </div>
+
+        <a id="pssOfficialLink" class="pss-official-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+          公式サイトで詳細を見る ↗
+        </a>
+      </div>
+
+      <!-- 9競技タブ（地元チームが存在する競技に自動で「地元★」バッジ点灯） -->
+      <div id="pssLeagueTabs" class="pss-league-tabs" role="tablist" aria-label="競技一覧"></div>
+
+      <!-- ディビジョン切替タブ（J1/J2/J3、B1/B2、セ/パ、D1/D2/D3、男子/女子 等） -->
+      <div id="pssDivisionBar" class="pss-division-bar" role="tablist" aria-label="ディビジョン切替"></div>
+    </section>
+
+    <!-- =======================================================================
+         ▼ 4. 順位表テーブル本体（地元チーム行を鮮やかなアクセントで自動強調）
+    ======================================================================= -->
+    <section class="pss-table-section" aria-label="順位表">
+      <div class="pss-table-meta">
+        <div id="pssCurrentLeagueHeading" class="pss-table-heading">順位表を読み込み中...</div>
+        <div id="pssSeasonTag" class="pss-season-tag"></div>
+      </div>
+
+      <div class="pss-table-scroll">
+        <table id="pssStandingsTable" class="pss-table">
+          <thead id="pssTableHead"></thead>
+          <tbody id="pssTableBody">
+            <tr>
+              <td colspan="8" class="pss-empty-cell">順位データを読み込んでいます...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 観戦行動へつなぐフッターガイド -->
+      <footer class="pss-footer">
+        <p class="pss-footer-note">
+          ※ 順位データは毎日深夜に自動更新されます。試合日程・チケット情報・無料招待キャンペーン等は各リーグ・クラブ公式サイトもあわせてご確認ください。
+        </p>
+      </footer>
+    </section>
+
+    <!-- エラー・ローカル閲覧時の案内ボックス（通常時は非表示） -->
+    <div id="pssErrorBox" class="pss-error-box" style="display:none;"></div>
+  </div>
+
+  <!-- file:// 直開き時のCORS回避用フォールバックデータ（通常http/https時はfetchを優先） -->
+  <script src="./data/fallback_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

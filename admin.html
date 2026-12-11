@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>順位データ手動変換・更新アシスタント（admin）｜日本プロスポーツ9大リーグ</title>
+  <!--
+    ==========================================================================
+    順位データ手動変換・更新アシスタント（admin.html）
+    役割：
+    - 公式サイトの構造変更やシーズン開幕直後など、手動で順位を更新したいときに
+      順位表テキスト（タブ区切り・カンマ区切り・スペース区切り）を貼り付けるだけで
+      standings_data.json 形式へ自動変換＆テーブルプレビュー＆ダウンロードできます。
+    ==========================================================================
+  -->
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --navy: #0f2744;
+      --primary: #1d4ed8;
+      --accent: #ea580c;
+      --green: #15803d;
+      --border: #d5e0ec;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .header {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header h1 { margin: 0 0 4px; font-size: 20px; }
+    .header p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(15, 39, 68, 0.06);
+    }
+    .card + .card { margin-top: 14px; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    select, input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+    }
+    textarea {
+      min-height: 210px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-green:hover { background: #166534; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #c2410c; }
+
+    .hint-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .status-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+    .status-bar.ok { background: #dcfce7; color: #166534; }
+    .status-bar.warn { background: #fef3c7; color: #92400e; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+    th { background: var(--navy); color: #fff; padding: 7px 6px; text-align: center; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: center; }
+    td.left { text-align: left; }
+    .badge-ok { background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .badge-unmatched { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    pre.json-out {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 10px;
+      max-height: 360px;
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>🛠️ 順位データ手動変換・更新アシスタント（管理補助画面）</h1>
+        <p>公式サイトからコピペした順位表テキストを貼り付けて、standings_data.json 形式へ一発変換・プレビュー・マージ出力できます。</p>
+      </div>
+      <nav class="nav-links">
+        <a href="./index.html?pref=tochigi">📊 ウィジェット確認</a>
+        <a href="./embed_codes.html">📋 47都道府県埋め込みコード</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <!-- 左：入力エリア -->
+      <div>
+        <section class="card">
+          <h2>1. 対象リーグ＆ディビジョン設定</h2>
+          <div class="form-row">
+            <label class="field">
+              <span>競技リーグ</span>
+              <select id="admLeagueSelect"></select>
+            </label>
+            <label class="field">
+              <span>ディビジョン</span>
+              <select id="admDivisionSelect"></select>
+            </label>
+            <label class="field">
+              <span>シーズン表記</span>
+              <input id="admSeasonInput" type="text" value="2026シーズン" />
+            </label>
+            <label class="field">
+              <span>更新日（updated_at）</span>
+              <input id="admDateInput" type="date" />
+            </label>
+          </div>
+
+          <div id="admFormatHint" class="hint-box"></div>
+
+          <label class="field">
+            <span>順位テキスト貼り付け（タブ区切り・カンマ区切り・スペース区切り対応）</span>
+            <textarea id="admRawInput" placeholder="例（Jリーグ・勝点制）：&#10;1	栃木シティ	38	23	8	7	+32	77&#10;2	松本山雅FC	38	21	10	7	+25	73"></textarea>
+          </label>
+
+          <div class="btn-row">
+            <button id="admParseBtn" class="btn btn-primary" type="button">🔄 JSONへ変換＆プレビュー</button>
+            <button id="admSampleBtn" class="btn" type="button">📝 入力サンプルを挿入</button>
+            <button id="admClearBtn" class="btn" type="button">🧹 クリア</button>
+          </div>
+
+          <div id="admStatusBar" class="status-bar">マスターデータ読込中...</div>
+        </section>
+
+        <section class="card">
+          <h2>2. 既存 standings_data.json へのマージ設定（任意）</h2>
+          <p style="margin:0 0 8px; font-size:12.5px; color:var(--muted);">
+            HTTPサーバー上で開いている場合は自動で <code>data/standings_data.json</code> を読み込みます。ローカル（file://）で開いている場合は下のボタンから既存JSONを選択すると、該当ディビジョンだけ差し替えた完全版JSONを書き出せます。
+          </p>
+          <div class="btn-row">
+            <input id="admUploadExistingJson" type="file" accept=".json,application/json" />
+          </div>
+          <div id="admExistingStatus" class="status-bar" style="margin-top:8px;">既存JSON：確認中...</div>
+        </section>
+      </div>
+
+      <!-- 右：プレビュー＆JSON出力 -->
+      <div>
+        <section class="card">
+          <h2>3. 変換テーブルプレビュー（チーム＆都道府県自動照合）</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead id="admPreviewHead"></thead>
+              <tbody id="admPreviewBody">
+                <tr><td colspan="8" style="color:#64748b; padding:18px;">左側にテキストを貼り付けて「JSONへ変換＆プレビュー」を押してください。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>4. 出力JSON（standings_data.json 用）</h2>
+          <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+            <button id="admCopyDivJsonBtn" class="btn" type="button">📋 このディビジョンJSONをコピー</button>
+            <button id="admDownloadMergedBtn" class="btn btn-green" type="button">💾 マージ済み standings_data.json を保存</button>
+          </div>
+          <pre id="admJsonOutput" class="json-out">// ここに変換後のJSONが表示されます</pre>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- file:// 直開き時でもマスター＆既存順位データを自動認識するフォールバック読込 -->
+  <script src="./data/fallback_data.js"></script>
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // ▼ 競技ごとの列レイアウト・貼り付けヒント定義
+    // =========================================================================
+    const FORMAT_SPECS = {
+      jleague: {
+        columns: ["rank", "team", "played", "won", "drawn", "lost", "gd", "points"],
+        hint: "列順：順位, チーム名, 試合, 勝, 分, 敗, 得失点差, 勝点（例：1 栃木シティ 38 23 8 7 +32 77）",
+        sample: "1\t栃木シティ\t38\t23\t8\t7\t+32\t77\n2\t松本山雅FC\t38\t21\t10\t7\t+25\t73\n3\t鹿児島ユナイテッドFC\t38\t20\t9\t9\t+21\t69\n4\t栃木SC\t38\t19\t10\t9\t+18\t67"
+      },
+      bleague: {
+        columns: ["rank", "team", "played", "won", "lost", "win_pct", "gb"],
+        hint: "列順：順位, チーム名, 試合, 勝, 敗, 勝率, ゲーム差（例：1 宇都宮ブレックス 20 17 3 .850 -）",
+        sample: "1\t宇都宮ブレックス\t20\t17\t3\t.850\t-\n2\t千葉ジェッツ\t20\t16\t4\t.800\t1.0\n3\t三遠ネオフェニックス\t20\t16\t4\t.800\t1.0"
+      },
+      npb: {
+        columns: ["rank", "team", "played", "won", "lost", "drawn", "win_pct", "gb"],
+        hint: "列順：順位, チーム名, 試合, 勝, 敗, 分, 勝率, ゲーム差（例：1 阪神タイガース 143 82 56 5 .594 -）",
+        sample: "1\t阪神タイガース\t143\t82\t56\t5\t.594\t-\n2\t読売ジャイアンツ\t143\t78\t60\t5\t.565\t4.0\n3\t横浜DeNAベイスターズ\t143\t74\t65\t4\t.532\t8.5"
+      },
+      weleague: {
+        columns: ["rank", "team", "played", "won", "drawn", "lost", "gd", "points"],
+        hint: "列順：順位, チーム名, 試合, 勝, 分, 敗, 得失点差, 勝点",
+        sample: "1\t日テレ・東京ヴェルディベレーザ\t11\t9\t1\t1\t+20\t28\n2\tINAC神戸レオネッサ\t11\t8\t2\t1\t+16\t26"
+      },
+      leagueone: {
+        columns: ["rank", "team", "played", "won", "drawn", "lost", "gd", "points"],
+        hint: "列順：順位, チーム名, 試合, 勝, 分, 敗, 得失点差, 勝点",
+        sample: "1\t東芝ブレイブルーパス東京\t8\t7\t0\t1\t+118\t34\n2\t埼玉パナソニックワイルドナイツ\t8\t7\t0\t1\t+105\t33"
+      },
+      svleague: {
+        columns: ["rank", "team", "played", "won", "lost", "win_pct", "points"],
+        hint: "列順：順位, チーム名, 試合, 勝, 敗, 勝率, 勝点",
+        sample: "1\t大阪ブルテオン\t16\t14\t2\t.875\t41\n2\tサントリーサンバーズ大阪\t16\t13\t3\t.813\t38"
+      },
+      vleague: {
+        columns: ["rank", "team", "played", "won", "lost", "win_pct", "points"],
+        hint: "列順：順位, チーム名, 試合, 勝, 敗, 勝率, 勝点",
+        sample: "1\t北海道イエロースターズ\t12\t11\t1\t.917\t32\n4\tレーヴィス栃木\t12\t9\t3\t.750\t26"
+      },
+      tleague: {
+        columns: ["rank", "team", "played", "won", "lost", "points"],
+        hint: "列順：順位, チーム名, 試合, 勝, 敗, 勝点",
+        sample: "1\t琉球アスティーダ\t14\t10\t4\t34\n2\t木下マイスター東京\t14\t9\t5\t31"
+      },
+      alhockey: {
+        columns: ["rank", "team", "played", "won", "lost", "gd", "points"],
+        hint: "列順：順位, チーム名, 試合, 勝, 敗, 得失点差, 勝点",
+        sample: "1\tレッドイーグルス北海道\t20\t15\t5\t+28\t45\n2\tHLアニャン\t20\t14\t6\t+22\t41\n3\tH.C.栃木日光アイスバックス\t20\t12\t8\t+11\t36"
+      }
+    };
+
+    const FALLBACK_LEAGUES = [
+      { id: "jleague", name: "サッカー（Jリーグ）", divisions: [{ id: "j1", name: "J1" }, { id: "j2", name: "J2" }, { id: "j3", name: "J3" }] },
+      { id: "bleague", name: "バスケ（Bリーグ）", divisions: [{ id: "b1", name: "B1" }, { id: "b2", name: "B2" }] },
+      { id: "npb", name: "プロ野球（NPB）", divisions: [{ id: "central", name: "セ・リーグ" }, { id: "pacific", name: "パ・リーグ" }] },
+      { id: "weleague", name: "女子サッカー（WEリーグ）", divisions: [{ id: "we", name: "WEリーグ" }] },
+      { id: "leagueone", name: "ラグビー（リーグワン）", divisions: [{ id: "d1", name: "D1" }, { id: "d2", name: "D2" }, { id: "d3", name: "D3" }] },
+      { id: "svleague", name: "バレー（SVリーグ）", divisions: [{ id: "men", name: "男子" }, { id: "women", name: "女子" }] },
+      { id: "vleague", name: "バレー（Vリーグ）", divisions: [{ id: "men", name: "男子" }, { id: "women", name: "女子" }] },
+      { id: "tleague", name: "卓球（Tリーグ）", divisions: [{ id: "men", name: "男子" }, { id: "women", name: "女子" }] },
+      { id: "alhockey", name: "アイスホッケー（アジアリーグ）", divisions: [{ id: "asia", name: "アジアリーグ" }] }
+    ];
+
+    const dom = {
+      leagueSelect: document.getElementById("admLeagueSelect"),
+      divisionSelect: document.getElementById("admDivisionSelect"),
+      seasonInput: document.getElementById("admSeasonInput"),
+      dateInput: document.getElementById("admDateInput"),
+      formatHint: document.getElementById("admFormatHint"),
+      rawInput: document.getElementById("admRawInput"),
+      parseBtn: document.getElementById("admParseBtn"),
+      sampleBtn: document.getElementById("admSampleBtn"),
+      clearBtn: document.getElementById("admClearBtn"),
+      statusBar: document.getElementById("admStatusBar"),
+      uploadExisting: document.getElementById("admUploadExistingJson"),
+      existingStatus: document.getElementById("admExistingStatus"),
+      previewHead: document.getElementById("admPreviewHead"),
+      previewBody: document.getElementById("admPreviewBody"),
+      copyDivBtn: document.getElementById("admCopyDivJsonBtn"),
+      downloadMergedBtn: document.getElementById("admDownloadMergedBtn"),
+      jsonOutput: document.getElementById("admJsonOutput")
+    };
+
+    let masterData = { leagues: FALLBACK_LEAGUES, teams: [] };
+    let existingStandings = null;
+    let lastConvertedDivisionObj = null;
+
+    // 今日の日付（JST相当）を初期セット
+    const today = new Date();
+    dom.dateInput.value =
+      today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0") + "-" +
+      String(today.getDate()).padStart(2, "0");
+
+    function norm(s) {
+      return String(s || "").normalize("NFKC").replace(/[\s　・.\-_（）()\[\]]+/g, "").toLowerCase();
+    }
+
+    function escapeHtml(s) {
+      return String(s === null || s === undefined ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function populateLeagues() {
+      dom.leagueSelect.innerHTML = masterData.leagues
+        .map((l) => `<option value="${l.id}">${escapeHtml(l.name)}</option>`)
+        .join("");
+      populateDivisions();
+    }
+
+    function populateDivisions() {
+      const league = masterData.leagues.find((l) => l.id === dom.leagueSelect.value) || masterData.leagues[0];
+      dom.divisionSelect.innerHTML = league.divisions
+        .map((d) => `<option value="${d.id}">${escapeHtml(d.name)}</option>`)
+        .join("");
+      const spec = FORMAT_SPECS[league.id];
+      dom.formatHint.textContent = spec ? `💡 ${spec.hint}` : "";
+    }
+
+    function findMasterTeam(rawName, leagueId, divisionId) {
+      const target = norm(rawName);
+      if (!target) return null;
+      const pool = (masterData.teams || []).filter((t) => t.league === leagueId && t.division === divisionId);
+      for (const team of pool) {
+        const keys = [team.name, ...(team.aliases || [])].map(norm);
+        if (keys.includes(target)) return team;
+      }
+      for (const team of pool) {
+        const keys = [team.name, ...(team.aliases || [])].map(norm);
+        if (keys.some((k) => k.length >= 2 && (target.includes(k) || k.includes(target)))) return team;
+      }
+      return null;
+    }
+
+    function parseRawText() {
+      const leagueId = dom.leagueSelect.value;
+      const divisionId = dom.divisionSelect.value;
+      const spec = FORMAT_SPECS[leagueId];
+      const cols = spec.columns;
+      const lines = dom.rawInput.value
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      if (lines.length === 0) {
+        dom.statusBar.className = "status-bar warn";
+        dom.statusBar.textContent = "テキストが空です。順位表データを貼り付けてください。";
+        return;
+      }
+
+      const standings = [];
+      let matchedCount = 0;
+
+      lines.forEach((line, idx) => {
+        // タブ優先、なければカンマ、なければ連続スペースで分割
+        const parts = line.includes("\t")
+          ? line.split("\t").map((s) => s.trim())
+          : line.includes(",")
+            ? line.split(",").map((s) => s.trim())
+            : line.split(/\s+/).map((s) => s.trim());
+
+        if (parts.length < 4) return;
+
+        const row = {};
+        cols.forEach((col, cIdx) => {
+          const val = parts[cIdx] !== undefined ? parts[cIdx] : "";
+          if (["rank", "played", "won", "drawn", "lost", "points"].includes(col)) {
+            const n = parseInt(val.normalize("NFKC"), 10);
+            row[col] = Number.isNaN(n) ? (col === "rank" ? idx + 1 : 0) : n;
+          } else {
+            row[col] = val.normalize("NFKC");
+          }
+        });
+
+        const matched = findMasterTeam(row.team, leagueId, divisionId);
+        if (matched) {
+          row.team_id = matched.id;
+          row.team = matched.name;
+          row.pref = matched.pref;
+          row._matched = true;
+          row._prefName = matched.pref_name;
+          matchedCount += 1;
+        } else {
+          row.team_id = `${divisionId}_custom_${idx + 1}`;
+          row.pref = "";
+          row._matched = false;
+          row._prefName = "未照合";
+        }
+        standings.push(row);
+      });
+
+      // プレビュー描画
+      dom.previewHead.innerHTML = `<tr>${cols.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}<th>都道府県照合</th></tr>`;
+      dom.previewBody.innerHTML = standings.map((r) => `
+        <tr>
+          ${cols.map((c) => `<td class="${c === "team" ? "left" : ""}">${escapeHtml(r[c])}</td>`).join("")}
+          <td>${r._matched ? `<span class="badge-ok">${escapeHtml(r._prefName)}</span>` : '<span class="badge-unmatched">要確認</span>'}</td>
+        </tr>
+      `).join("");
+
+      // 内部一時プロパティを除去してクリーンなJSONを作成
+      const cleanStandings = standings.map((r) => {
+        const copy = { ...r };
+        delete copy._matched;
+        delete copy._prefName;
+        return copy;
+      });
+
+      const dateStr = dom.dateInput.value || "2026-12-11";
+      lastConvertedDivisionObj = {
+        leagueId,
+        divisionId,
+        dateStr,
+        payload: {
+          season: dom.seasonInput.value.trim() || "2026シーズン",
+          status: "active",
+          source_updated_at: dateStr,
+          columns: cols,
+          standings: cleanStandings
+        }
+      };
+
+      dom.jsonOutput.textContent = JSON.stringify(lastConvertedDivisionObj.payload, null, 2);
+      dom.statusBar.className = matchedCount === standings.length ? "status-bar ok" : "status-bar warn";
+      dom.statusBar.textContent =
+        `変換完了：${standings.length}件中 ${matchedCount}件がマスターデータのチーム・都道府県と自動照合されました。`;
+    }
+
+    async function loadInitialJson() {
+      const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+      let loadedViaFetch = false;
+
+      if (isHttp) {
+        try {
+          const [mRes, sRes] = await Promise.all([
+            fetch("./data/teams_master.json", { cache: "no-cache" }),
+            fetch("./data/standings_data.json", { cache: "no-cache" })
+          ]);
+          if (mRes.ok) masterData = await mRes.json();
+          if (sRes.ok) existingStandings = await sRes.json();
+          loadedViaFetch = mRes.ok;
+        } catch (_) {}
+      }
+
+      if (!loadedViaFetch && window.PSS_FALLBACK_MASTER) {
+        masterData = window.PSS_FALLBACK_MASTER;
+        if (!existingStandings && window.PSS_FALLBACK_STANDINGS) {
+          existingStandings = window.PSS_FALLBACK_STANDINGS;
+        }
+      }
+
+      if (masterData && Array.isArray(masterData.teams) && masterData.teams.length > 0) {
+        dom.statusBar.className = "status-bar ok";
+        dom.statusBar.textContent = `マスターデータ読込完了（${masterData.teams.length}チーム登録済）。順位テキストを貼り付けてください。`;
+        dom.existingStatus.className = existingStandings ? "status-bar ok" : "status-bar warn";
+        dom.existingStatus.textContent = existingStandings
+          ? `既存 standings_data.json 読込済（updated_at: ${existingStandings.updated_at}）`
+          : "既存JSON未読込（上ボタンから選択可能）";
+      } else {
+        dom.statusBar.className = "status-bar warn";
+        dom.statusBar.textContent = "マスター自動読込をスキップしました。変換自体はそのまま利用可能です。";
+        dom.existingStatus.className = "status-bar warn";
+        dom.existingStatus.textContent = "既存 standings_data.json をマージしたい場合はファイル選択から読み込んでください。";
+      }
+      populateLeagues();
+    }
+
+    dom.leagueSelect.addEventListener("change", populateDivisions);
+    dom.parseBtn.addEventListener("click", parseRawText);
+    dom.sampleBtn.addEventListener("click", () => {
+      const spec = FORMAT_SPECS[dom.leagueSelect.value];
+      if (spec) dom.rawInput.value = spec.sample;
+    });
+    dom.clearBtn.addEventListener("click", () => {
+      dom.rawInput.value = "";
+      dom.jsonOutput.textContent = "// ここに変換後のJSONが表示されます";
+      dom.previewBody.innerHTML = '<tr><td colspan="8" style="color:#64748b; padding:18px;">クリアしました。</td></tr>';
+    });
+
+    dom.uploadExisting.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          existingStandings = JSON.parse(reader.result);
+          dom.existingStatus.className = "status-bar ok";
+          dom.existingStatus.textContent = `ファイル読込完了（updated_at: ${existingStandings.updated_at || "未設定"}）`;
+        } catch (err) {
+          dom.existingStatus.className = "status-bar warn";
+          dom.existingStatus.textContent = "JSONの解析に失敗しました。正しい standings_data.json を選択してください。";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    dom.copyDivBtn.addEventListener("click", async () => {
+      if (!lastConvertedDivisionObj) return alert("先に「JSONへ変換＆プレビュー」を実行してください。");
+      try {
+        await navigator.clipboard.writeText(dom.jsonOutput.textContent);
+        alert("このディビジョンのJSONをコピーしました！");
+      } catch (_) {
+        alert("コピーに失敗しました。下のテキストを手動で選択コピーしてください。");
+      }
+    });
+
+    dom.downloadMergedBtn.addEventListener("click", () => {
+      if (!lastConvertedDivisionObj) return alert("先に「JSONへ変換＆プレビュー」を実行してください。");
+      const base = existingStandings
+        ? JSON.parse(JSON.stringify(existingStandings))
+        : { updated_at: lastConvertedDivisionObj.dateStr, updated_at_jst: `${lastConvertedDivisionObj.dateStr} 手動更新`, schema_version: "1.0", leagues: {} };
+
+      const { leagueId, divisionId, dateStr, payload } = lastConvertedDivisionObj;
+      base.updated_at = dateStr;
+      base.updated_at_jst = `${dateStr} 手動更新`;
+      if (!base.leagues) base.leagues = {};
+      if (!base.leagues[leagueId]) base.leagues[leagueId] = { divisions: {} };
+      if (!base.leagues[leagueId].divisions) base.leagues[leagueId].divisions = {};
+      base.leagues[leagueId].divisions[divisionId] = payload;
+
+      const blob = new Blob([JSON.stringify(base, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "standings_data.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
+
+    loadInitialJson();
+  </script>
+</body>
+</html>
