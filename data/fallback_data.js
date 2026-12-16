@@ -2891,8 +2891,8 @@ window.PSS_FALLBACK_MASTER = {
 };
 
 window.PSS_FALLBACK_STANDINGS = {
-  "updated_at": "2026-12-16",
-  "updated_at_jst": "2026-12-16 04:08 JST",
+  "updated_at": "2026-12-17",
+  "updated_at_jst": "2026-12-17 03:31 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -2901,7 +2901,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j1": {
           "season": "2026/27シーズン（12月上旬時点）",
           "status": "active",
-          "source_updated_at": "2026-12-16",
+          "source_updated_at": "2026-12-17",
           "columns": [
             "rank",
             "team",
@@ -2930,11 +2930,11 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "j1_kashiwa",
               "team": "柏レイソル",
               "pref": "chiba",
-              "played": 18,
+              "played": 19,
               "won": 12,
               "drawn": 2,
-              "lost": 4,
-              "gd": "+13",
+              "lost": 5,
+              "gd": "+12",
               "points": 38
             },
             {
@@ -2942,11 +2942,11 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "j1_machida",
               "team": "FC町田ゼルビア",
               "pref": "tokyo",
-              "played": 18,
+              "played": 19,
               "won": 10,
               "drawn": 7,
-              "lost": 1,
-              "gd": "+24",
+              "lost": 2,
+              "gd": "+23",
               "points": 37
             },
             {
@@ -2999,6 +2999,18 @@ window.PSS_FALLBACK_STANDINGS = {
             },
             {
               "rank": 8,
+              "team_id": "j1_kashima",
+              "team": "鹿島アントラーズ",
+              "pref": "ibaraki",
+              "played": 19,
+              "won": 8,
+              "drawn": 4,
+              "lost": 7,
+              "gd": "+3",
+              "points": 28
+            },
+            {
+              "rank": 9,
               "team_id": "j1_okayama",
               "team": "ファジアーノ岡山",
               "pref": "okayama",
@@ -3008,18 +3020,6 @@ window.PSS_FALLBACK_STANDINGS = {
               "lost": 7,
               "gd": "-3",
               "points": 26
-            },
-            {
-              "rank": 9,
-              "team_id": "j1_kashima",
-              "team": "鹿島アントラーズ",
-              "pref": "ibaraki",
-              "played": 18,
-              "won": 7,
-              "drawn": 4,
-              "lost": 7,
-              "gd": "+2",
-              "points": 25
             },
             {
               "rank": 10,
@@ -3059,6 +3059,18 @@ window.PSS_FALLBACK_STANDINGS = {
             },
             {
               "rank": 13,
+              "team_id": "j1_gosaka",
+              "team": "ガンバ大阪",
+              "pref": "osaka",
+              "played": 19,
+              "won": 5,
+              "drawn": 7,
+              "lost": 7,
+              "gd": "-6",
+              "points": 22
+            },
+            {
+              "rank": 14,
               "team_id": "j1_chiba",
               "team": "ジェフユナイテッド千葉",
               "pref": "chiba",
@@ -3070,7 +3082,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "points": 22
             },
             {
-              "rank": 14,
+              "rank": 15,
               "team_id": "j1_shimizu",
               "team": "清水エスパルス",
               "pref": "shizuoka",
@@ -3082,7 +3094,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "points": 22
             },
             {
-              "rank": 15,
+              "rank": 16,
               "team_id": "j1_mito",
               "team": "水戸ホーリーホック",
               "pref": "ibaraki",
@@ -3092,18 +3104,6 @@ window.PSS_FALLBACK_STANDINGS = {
               "lost": 9,
               "gd": "-11",
               "points": 20
-            },
-            {
-              "rank": 16,
-              "team_id": "j1_gosaka",
-              "team": "ガンバ大阪",
-              "pref": "osaka",
-              "played": 18,
-              "won": 4,
-              "drawn": 7,
-              "lost": 7,
-              "gd": "-7",
-              "points": 19
             },
             {
               "rank": 17,
@@ -3158,7 +3158,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j2": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-16",
+          "source_updated_at": "2026-12-17",
           "columns": [
             "rank",
             "team",
@@ -3415,7 +3415,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j3": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-16",
+          "source_updated_at": "2026-12-17",
           "columns": [
             "rank",
             "team",
@@ -4466,7 +4466,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "we": {
           "season": "2026-27シーズン（第11節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-16",
+          "source_updated_at": "2026-12-17",
           "columns": [
             "rank",
             "team",
@@ -4631,7 +4631,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d1": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-16",
+          "source_updated_at": "2026-12-17",
           "columns": [
             "rank",
             "team",
