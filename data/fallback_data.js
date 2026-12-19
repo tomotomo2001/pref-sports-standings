@@ -2891,8 +2891,8 @@ window.PSS_FALLBACK_MASTER = {
 };
 
 window.PSS_FALLBACK_STANDINGS = {
-  "updated_at": "2026-12-19",
-  "updated_at_jst": "2026-12-19 03:33 JST",
+  "updated_at": "2026-12-20",
+  "updated_at_jst": "2026-12-20 03:26 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -2901,7 +2901,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j1": {
           "season": "2026/27シーズン（12月上旬時点）",
           "status": "active",
-          "source_updated_at": "2026-12-19",
+          "source_updated_at": "2026-12-20",
           "columns": [
             "rank",
             "team",
@@ -2918,82 +2918,82 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "j1_fctokyo",
               "team": "FC東京",
               "pref": "tokyo",
-              "played": 19,
+              "played": 20,
               "won": 13,
-              "drawn": 5,
+              "drawn": 6,
               "lost": 1,
               "gd": "+31",
-              "points": 44
+              "points": 45
             },
             {
               "rank": 2,
-              "team_id": "j1_kashiwa",
-              "team": "柏レイソル",
-              "pref": "chiba",
-              "played": 19,
-              "won": 12,
-              "drawn": 2,
-              "lost": 5,
-              "gd": "+12",
+              "team_id": "j1_hiroshima",
+              "team": "サンフレッチェ広島",
+              "pref": "hiroshima",
+              "played": 20,
+              "won": 11,
+              "drawn": 5,
+              "lost": 4,
+              "gd": "+25",
               "points": 38
             },
             {
               "rank": 3,
-              "team_id": "j1_machida",
-              "team": "FC町田ゼルビア",
-              "pref": "tokyo",
-              "played": 19,
-              "won": 10,
-              "drawn": 7,
-              "lost": 2,
-              "gd": "+23",
-              "points": 37
+              "team_id": "j1_kashiwa",
+              "team": "柏レイソル",
+              "pref": "chiba",
+              "played": 20,
+              "won": 12,
+              "drawn": 2,
+              "lost": 6,
+              "gd": "+8",
+              "points": 38
             },
             {
               "rank": 4,
-              "team_id": "j1_hiroshima",
-              "team": "サンフレッチェ広島",
-              "pref": "hiroshima",
-              "played": 19,
+              "team_id": "j1_machida",
+              "team": "FC町田ゼルビア",
+              "pref": "tokyo",
+              "played": 20,
               "won": 10,
-              "drawn": 5,
-              "lost": 4,
-              "gd": "+21",
-              "points": 35
+              "drawn": 7,
+              "lost": 3,
+              "gd": "+22",
+              "points": 37
             },
             {
               "rank": 5,
               "team_id": "j1_kobe",
               "team": "ヴィッセル神戸",
               "pref": "hyogo",
-              "played": 18,
-              "won": 10,
+              "played": 19,
+              "won": 11,
               "drawn": 3,
               "lost": 5,
-              "gd": "+10",
-              "points": 33
+              "gd": "+11",
+              "points": 36
             },
             {
               "rank": 6,
-              "team_id": "j1_fmarinos",
-              "team": "横浜F・マリノス",
-              "pref": "kanagawa",
-              "played": 19,
-              "won": 7,
-              "drawn": 10,
-              "lost": 2,
-              "gd": "+8",
-              "points": 31
-            },
-            {
-              "rank": 7,
               "team_id": "j1_kawasaki",
               "team": "川崎フロンターレ",
               "pref": "kanagawa",
-              "played": 19,
-              "won": 9,
+              "played": 20,
+              "won": 10,
               "drawn": 4,
               "lost": 6,
+              "gd": "+11",
+              "points": 34
+            },
+            {
+              "rank": 7,
+              "team_id": "j1_fmarinos",
+              "team": "横浜F・マリノス",
+              "pref": "kanagawa",
+              "played": 20,
+              "won": 7,
+              "drawn": 10,
+              "lost": 3,
               "gd": "+7",
               "points": 31
             },
@@ -3002,119 +3002,119 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "j1_kashima",
               "team": "鹿島アントラーズ",
               "pref": "ibaraki",
-              "played": 19,
-              "won": 8,
+              "played": 20,
+              "won": 9,
               "drawn": 4,
               "lost": 7,
-              "gd": "+3",
-              "points": 28
+              "gd": "+4",
+              "points": 31
             },
             {
               "rank": 9,
               "team_id": "j1_okayama",
               "team": "ファジアーノ岡山",
               "pref": "okayama",
-              "played": 19,
+              "played": 20,
               "won": 7,
               "drawn": 5,
-              "lost": 7,
-              "gd": "-3",
+              "lost": 8,
+              "gd": "-7",
               "points": 26
             },
             {
               "rank": 10,
-              "team_id": "j1_urawa",
-              "team": "浦和レッズ",
-              "pref": "saitama",
-              "played": 19,
-              "won": 7,
-              "drawn": 3,
-              "lost": 9,
-              "gd": "-11",
-              "points": 24
-            },
-            {
-              "rank": 11,
-              "team_id": "j1_nagoya",
-              "team": "名古屋グランパス",
-              "pref": "aichi",
-              "played": 19,
-              "won": 6,
-              "drawn": 5,
-              "lost": 8,
-              "gd": "-6",
-              "points": 23
-            },
-            {
-              "rank": 12,
               "team_id": "j1_kyoto",
               "team": "京都サンガF.C.",
               "pref": "kyoto",
-              "played": 18,
-              "won": 6,
+              "played": 19,
+              "won": 7,
               "drawn": 4,
               "lost": 8,
-              "gd": "-3",
-              "points": 22
+              "gd": "+1",
+              "points": 25
             },
             {
-              "rank": 13,
+              "rank": 11,
               "team_id": "j1_gosaka",
               "team": "ガンバ大阪",
               "pref": "osaka",
-              "played": 19,
-              "won": 5,
+              "played": 20,
+              "won": 6,
               "drawn": 7,
               "lost": 7,
-              "gd": "-6",
-              "points": 22
+              "gd": "-5",
+              "points": 25
             },
             {
-              "rank": 14,
+              "rank": 12,
               "team_id": "j1_chiba",
               "team": "ジェフユナイテッド千葉",
               "pref": "chiba",
-              "played": 19,
-              "won": 6,
+              "played": 20,
+              "won": 7,
               "drawn": 4,
               "lost": 9,
-              "gd": "-7",
-              "points": 22
+              "gd": "-6",
+              "points": 25
+            },
+            {
+              "rank": 13,
+              "team_id": "j1_urawa",
+              "team": "浦和レッズ",
+              "pref": "saitama",
+              "played": 20,
+              "won": 7,
+              "drawn": 4,
+              "lost": 9,
+              "gd": "-11",
+              "points": 25
+            },
+            {
+              "rank": 14,
+              "team_id": "j1_nagoya",
+              "team": "名古屋グランパス",
+              "pref": "aichi",
+              "played": 20,
+              "won": 6,
+              "drawn": 5,
+              "lost": 9,
+              "gd": "-10",
+              "points": 23
             },
             {
               "rank": 15,
               "team_id": "j1_shimizu",
               "team": "清水エスパルス",
               "pref": "shizuoka",
-              "played": 19,
+              "played": 20,
               "won": 6,
-              "drawn": 4,
+              "drawn": 5,
               "lost": 9,
               "gd": "-13",
-              "points": 22
+              "points": 23
             },
             {
               "rank": 16,
               "team_id": "j1_mito",
               "team": "水戸ホーリーホック",
               "pref": "ibaraki",
-              "played": 19,
+              "played": 20,
               "won": 5,
-              "drawn": 5,
+              "drawn": 6,
               "lost": 9,
               "gd": "-11",
-              "points": 20
+              "points": 21
             },
             {
               "rank": 17,
               "team_id": "j1_cosaka",
               "team": "セレッソ大阪",
               "pref": "osaka",
-              "played": 19,
+              "played": 20,
               "won": 4,
               "drawn": 7,
-              "lost": 8,
-              "gd": "-16",
+              "lost": 9,
+              "gd": "-17",
               "points": 19
             },
             {
@@ -3122,11 +3122,11 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "j1_verdy",
               "team": "東京ヴェルディ",
               "pref": "tokyo",
-              "played": 19,
+              "played": 20,
               "won": 4,
               "drawn": 6,
-              "lost": 9,
-              "gd": "-14",
+              "lost": 10,
+              "gd": "-15",
               "points": 18
             },
             {
@@ -3134,31 +3134,31 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "j1_nagasaki",
               "team": "V・ファーレン長崎",
               "pref": "nagasaki",
-              "played": 19,
+              "played": 20,
               "won": 3,
-              "drawn": 6,
+              "drawn": 7,
               "lost": 10,
               "gd": "-8",
-              "points": 15
+              "points": 16
             },
             {
               "rank": 20,
               "team_id": "j1_fukuoka",
               "team": "アビスパ福岡",
               "pref": "fukuoka",
-              "played": 19,
+              "played": 20,
               "won": 2,
-              "drawn": 2,
+              "drawn": 3,
               "lost": 15,
               "gd": "-17",
-              "points": 8
+              "points": 9
             }
           ]
         },
         "j2": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-19",
+          "source_updated_at": "2026-12-20",
           "columns": [
             "rank",
             "team",
@@ -3415,7 +3415,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j3": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-19",
+          "source_updated_at": "2026-12-20",
           "columns": [
             "rank",
             "team",
@@ -4466,7 +4466,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "we": {
           "season": "2026-27シーズン（第11節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-19",
+          "source_updated_at": "2026-12-20",
           "columns": [
             "rank",
             "team",
@@ -4631,7 +4631,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d1": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-19",
+          "source_updated_at": "2026-12-20",
           "columns": [
             "rank",
             "team",
@@ -4645,15 +4645,15 @@ window.PSS_FALLBACK_STANDINGS = {
           "standings": [
             {
               "rank": 2,
-              "team_id": "lo_toyota",
-              "team": "トヨタヴェルブリッツ",
-              "pref": "aichi",
-              "played": 1,
+              "team_id": "lo_kubota",
+              "team": "クボタスピアーズ船橋・東京ベイ",
+              "pref": "chiba",
+              "played": 2,
               "won": 1,
               "drawn": 0,
-              "lost": 0,
-              "gd": "+15",
-              "points": 4
+              "lost": 1,
+              "gd": "+9",
+              "points": 5
             },
             {
               "rank": 3,
@@ -4681,6 +4681,18 @@ window.PSS_FALLBACK_STANDINGS = {
             },
             {
               "rank": 5,
+              "team_id": "lo_toyota",
+              "team": "トヨタヴェルブリッツ",
+              "pref": "aichi",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "+5",
+              "points": 4
+            },
+            {
+              "rank": 6,
               "team_id": "lo_shizuoka",
               "team": "ヤマハ静岡ブルーレヴズ",
               "pref": "shizuoka",
@@ -4692,19 +4704,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "points": 4
             },
             {
-              "rank": 6,
-              "team_id": "lo_toshiba",
-              "team": "東芝ブレイブルーパス武蔵",
-              "pref": "tokyo",
-              "played": 1,
-              "won": 0,
-              "drawn": 1,
-              "lost": 0,
-              "gd": "0",
-              "points": 2
-            },
-            {
-              "rank": 6,
+              "rank": 7,
               "team_id": "lo_tochigi",
               "team": "栃木ホンダヒート",
               "pref": "tochigi",
@@ -4717,15 +4717,15 @@ window.PSS_FALLBACK_STANDINGS = {
             },
             {
               "rank": 8,
-              "team_id": "lo_kubota",
-              "team": "クボタスピアーズ船橋・東京ベイ",
-              "pref": "chiba",
-              "played": 1,
+              "team_id": "lo_toshiba",
+              "team": "東芝ブレイブルーパス武蔵",
+              "pref": "tokyo",
+              "played": 2,
               "won": 0,
-              "drawn": 0,
+              "drawn": 1,
               "lost": 1,
-              "gd": "-1",
-              "points": 1
+              "gd": "-12",
+              "points": 2
             },
             {
               "rank": 10,
