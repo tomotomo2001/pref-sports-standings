@@ -2891,8 +2891,8 @@ window.PSS_FALLBACK_MASTER = {
 };
 
 window.PSS_FALLBACK_STANDINGS = {
-  "updated_at": "2026-12-20",
-  "updated_at_jst": "2026-12-20 03:26 JST",
+  "updated_at": "2026-12-21",
+  "updated_at_jst": "2026-12-21 03:38 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -2901,7 +2901,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j1": {
           "season": "2026/27シーズン（12月上旬時点）",
           "status": "active",
-          "source_updated_at": "2026-12-20",
+          "source_updated_at": "2026-12-21",
           "columns": [
             "rank",
             "team",
@@ -3158,7 +3158,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j2": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-20",
+          "source_updated_at": "2026-12-21",
           "columns": [
             "rank",
             "team",
@@ -3415,7 +3415,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j3": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-20",
+          "source_updated_at": "2026-12-21",
           "columns": [
             "rank",
             "team",
@@ -4466,7 +4466,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "we": {
           "season": "2026-27シーズン（第11節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-20",
+          "source_updated_at": "2026-12-21",
           "columns": [
             "rank",
             "team",
@@ -4631,7 +4631,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d1": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-20",
+          "source_updated_at": "2026-12-21",
           "columns": [
             "rank",
             "team",
@@ -4645,6 +4645,18 @@ window.PSS_FALLBACK_STANDINGS = {
           "standings": [
             {
               "rank": 2,
+              "team_id": "lo_shizuoka",
+              "team": "ヤマハ静岡ブルーレヴズ",
+              "pref": "shizuoka",
+              "played": 2,
+              "won": 2,
+              "drawn": 0,
+              "lost": 0,
+              "gd": "+23",
+              "points": 9
+            },
+            {
+              "rank": 3,
               "team_id": "lo_kubota",
               "team": "クボタスピアーズ船橋・東京ベイ",
               "pref": "chiba",
@@ -4656,31 +4668,31 @@ window.PSS_FALLBACK_STANDINGS = {
               "points": 5
             },
             {
-              "rank": 3,
-              "team_id": "lo_canon",
-              "team": "横浜キヤノンイーグルス",
-              "pref": "kanagawa",
-              "played": 1,
-              "won": 1,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "+12",
-              "points": 4
-            },
-            {
               "rank": 4,
-              "team_id": "lo_ricoh",
-              "team": "リコーブラックラムズ東京",
-              "pref": "tokyo",
-              "played": 1,
+              "team_id": "lo_urayasu",
+              "team": "浦安D-Rocks",
+              "pref": "chiba",
+              "played": 2,
               "won": 1,
               "drawn": 0,
-              "lost": 0,
-              "gd": "+10",
+              "lost": 1,
+              "gd": "-45",
+              "points": 5
+            },
+            {
+              "rank": 6,
+              "team_id": "lo_kobe",
+              "team": "コベルコ神戸スティーラーズ",
+              "pref": "hyogo",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "-3",
               "points": 4
             },
             {
-              "rank": 5,
+              "rank": 7,
               "team_id": "lo_toyota",
               "team": "トヨタヴェルブリッツ",
               "pref": "aichi",
@@ -4692,31 +4704,31 @@ window.PSS_FALLBACK_STANDINGS = {
               "points": 4
             },
             {
-              "rank": 6,
-              "team_id": "lo_shizuoka",
-              "team": "ヤマハ静岡ブルーレヴズ",
-              "pref": "shizuoka",
-              "played": 1,
+              "rank": 8,
+              "team_id": "lo_ricoh",
+              "team": "リコーブラックラムズ東京",
+              "pref": "tokyo",
+              "played": 2,
               "won": 1,
               "drawn": 0,
-              "lost": 0,
-              "gd": "+1",
+              "lost": 1,
+              "gd": "-2",
               "points": 4
             },
             {
-              "rank": 7,
-              "team_id": "lo_tochigi",
-              "team": "栃木ホンダヒート",
-              "pref": "tochigi",
-              "played": 1,
-              "won": 0,
-              "drawn": 1,
-              "lost": 0,
-              "gd": "0",
-              "points": 2
+              "rank": 9,
+              "team_id": "lo_canon",
+              "team": "横浜キヤノンイーグルス",
+              "pref": "kanagawa",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "-4",
+              "points": 4
             },
             {
-              "rank": 8,
+              "rank": 10,
               "team_id": "lo_toshiba",
               "team": "東芝ブレイブルーパス武蔵",
               "pref": "tokyo",
@@ -4728,39 +4740,27 @@ window.PSS_FALLBACK_STANDINGS = {
               "points": 2
             },
             {
-              "rank": 10,
-              "team_id": "lo_dynaboars",
-              "team": "三菱重工相模原ダイナボアーズ",
-              "pref": "kanagawa",
-              "played": 1,
-              "won": 0,
-              "drawn": 0,
-              "lost": 1,
-              "gd": "-12",
-              "points": 0
-            },
-            {
               "rank": 11,
-              "team_id": "lo_kobe",
-              "team": "コベルコ神戸スティーラーズ",
-              "pref": "hyogo",
-              "played": 1,
+              "team_id": "lo_tochigi",
+              "team": "栃木ホンダヒート",
+              "pref": "tochigi",
+              "played": 2,
               "won": 0,
-              "drawn": 0,
+              "drawn": 1,
               "lost": 1,
-              "gd": "-15",
-              "points": 0
+              "gd": "-24",
+              "points": 2
             },
             {
               "rank": 12,
-              "team_id": "lo_urayasu",
-              "team": "浦安D-Rocks",
-              "pref": "chiba",
-              "played": 1,
+              "team_id": "lo_dynaboars",
+              "team": "三菱重工相模原ダイナボアーズ",
+              "pref": "kanagawa",
+              "played": 2,
               "won": 0,
               "drawn": 0,
-              "lost": 1,
-              "gd": "-69",
+              "lost": 2,
+              "gd": "-34",
               "points": 0
             }
           ]
