@@ -2891,8 +2891,8 @@ window.PSS_FALLBACK_MASTER = {
 };
 
 window.PSS_FALLBACK_STANDINGS = {
-  "updated_at": "2026-12-26",
-  "updated_at_jst": "2026-12-26 03:33 JST",
+  "updated_at": "2026-12-27",
+  "updated_at_jst": "2026-12-27 03:28 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -2901,7 +2901,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j1": {
           "season": "2026/27シーズン（12月上旬時点）",
           "status": "active",
-          "source_updated_at": "2026-12-26",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -3158,7 +3158,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j2": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-26",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -3415,7 +3415,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j3": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-26",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -4466,7 +4466,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "we": {
           "season": "2026-27シーズン（第11節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-26",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -4631,7 +4631,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d1": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-26",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -4645,6 +4645,18 @@ window.PSS_FALLBACK_STANDINGS = {
           "standings": [
             {
               "rank": 2,
+              "team_id": "lo_kubota",
+              "team": "クボタスピアーズ船橋・東京ベイ",
+              "pref": "chiba",
+              "played": 3,
+              "won": 2,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "+61",
+              "points": 10
+            },
+            {
+              "rank": 3,
               "team_id": "lo_shizuoka",
               "team": "ヤマハ静岡ブルーレヴズ",
               "pref": "shizuoka",
@@ -4656,27 +4668,15 @@ window.PSS_FALLBACK_STANDINGS = {
               "points": 9
             },
             {
-              "rank": 3,
-              "team_id": "lo_kubota",
-              "team": "クボタスピアーズ船橋・東京ベイ",
-              "pref": "chiba",
-              "played": 2,
-              "won": 1,
-              "drawn": 0,
-              "lost": 1,
-              "gd": "+9",
-              "points": 5
-            },
-            {
               "rank": 4,
               "team_id": "lo_urayasu",
               "team": "浦安D-Rocks",
               "pref": "chiba",
-              "played": 2,
+              "played": 3,
               "won": 1,
               "drawn": 0,
-              "lost": 1,
-              "gd": "-45",
+              "lost": 2,
+              "gd": "-97",
               "points": 5
             },
             {
@@ -4684,11 +4684,11 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "lo_toyota",
               "team": "トヨタヴェルブリッツ",
               "pref": "aichi",
-              "played": 2,
+              "played": 3,
               "won": 1,
               "drawn": 0,
-              "lost": 1,
-              "gd": "+5",
+              "lost": 2,
+              "gd": "-17",
               "points": 4
             },
             {
