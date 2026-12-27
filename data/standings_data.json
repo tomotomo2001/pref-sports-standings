@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-27",
-  "updated_at_jst": "2026-12-27 23:13 JST",
+  "updated_at_jst": "2026-12-27 23:38 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -1336,8 +1336,8 @@
       "divisions": {
         "central": {
           "season": "2026シーズン最終順位",
-          "status": "final",
-          "source_updated_at": "2026-12-11",
+          "status": "active",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -1425,8 +1425,8 @@
         },
         "pacific": {
           "season": "2026シーズン最終順位",
-          "status": "final",
-          "source_updated_at": "2026-12-11",
+          "status": "active",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -1483,7 +1483,7 @@
               "won": 65,
               "lost": 76,
               "drawn": 2,
-              "win_pct": ".460",
+              "win_pct": ".461",
               "gb": "26.5"
             },
             {
@@ -1820,8 +1820,8 @@
         },
         "d2": {
           "season": "2026-27シーズン（12月12日開幕前）",
-          "status": "preseason",
-          "source_updated_at": "2026-12-11",
+          "status": "active",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -1835,106 +1835,106 @@
           "standings": [
             {
               "rank": 1,
-              "team_id": "lo_shuttles",
-              "team": "豊田自動織機シャトルズ愛知",
-              "pref": "aichi",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
-              "team_id": "lo_kintetsu",
-              "team": "花園近鉄ライナーズ",
-              "pref": "osaka",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
-              "team_id": "lo_jrtokatsu",
-              "team": "JR東日本グリーンウォリアーズ東葛",
-              "pref": "chiba",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
-              "team_id": "lo_rhosaka",
-              "team": "レッドハリケーンズ大阪",
-              "pref": "osaka",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
-              "team_id": "lo_shimizu",
-              "team": "清水建設江東ブルーシャークス",
-              "pref": "tokyo",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
-              "team_id": "lo_kyuden",
-              "team": "九州電力キューデンヴォルテクス",
-              "pref": "fukuoka",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
-              "team_id": "lo_mazda",
-              "team": "マツダスカイアクティブズ広島",
-              "pref": "hiroshima",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
               "team_id": "lo_secom",
               "team": "川越狭山セコムラガッツ",
               "pref": "saitama",
-              "played": 0,
-              "won": 0,
+              "played": 2,
+              "won": 2,
               "drawn": 0,
               "lost": 0,
-              "gd": "0",
+              "gd": "+35",
+              "points": 9
+            },
+            {
+              "rank": 2,
+              "team_id": "lo_rhosaka",
+              "team": "レッドハリケーンズ大阪",
+              "pref": "osaka",
+              "played": 2,
+              "won": 2,
+              "drawn": 0,
+              "lost": 0,
+              "gd": "+16",
+              "points": 8
+            },
+            {
+              "rank": 3,
+              "team_id": "lo_shuttles",
+              "team": "豊田自動織機シャトルズ愛知",
+              "pref": "aichi",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "+46",
+              "points": 6
+            },
+            {
+              "rank": 4,
+              "team_id": "lo_kintetsu",
+              "team": "花園近鉄ライナーズ",
+              "pref": "osaka",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "+12",
+              "points": 6
+            },
+            {
+              "rank": 5,
+              "team_id": "lo_jrtokatsu",
+              "team": "JR東日本グリーンウォリアーズ東葛",
+              "pref": "chiba",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "+8",
+              "points": 5
+            },
+            {
+              "rank": 6,
+              "team_id": "lo_shimizu",
+              "team": "清水建設江東ブルーシャークス",
+              "pref": "tokyo",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "-10",
+              "points": 4
+            },
+            {
+              "rank": 7,
+              "team_id": "lo_kyuden",
+              "team": "九州電力キューデンヴォルテクス",
+              "pref": "fukuoka",
+              "played": 2,
+              "won": 0,
+              "drawn": 0,
+              "lost": 2,
+              "gd": "-24",
+              "points": 0
+            },
+            {
+              "rank": 8,
+              "team_id": "lo_mazda",
+              "team": "マツダスカイアクティブズ広島",
+              "pref": "hiroshima",
+              "played": 2,
+              "won": 0,
+              "drawn": 0,
+              "lost": 2,
+              "gd": "-83",
               "points": 0
             }
           ]
         },
         "d3": {
           "season": "2026-27シーズン（12月12日開幕前）",
-          "status": "preseason",
-          "source_updated_at": "2026-12-11",
+          "status": "active",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -1947,87 +1947,75 @@
           ],
           "standings": [
             {
-              "rank": 1,
-              "team_id": "lo_kamaishi",
-              "team": "日本製鉄釜石シーウェイブス",
-              "pref": "iwate",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
+              "rank": 2,
               "team_id": "lo_hino",
               "team": "日野レッドドルフィンズ",
               "pref": "tokyo",
-              "played": 0,
-              "won": 0,
+              "played": 3,
+              "won": 1,
               "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
+              "lost": 2,
+              "gd": "+15",
+              "points": 6
             },
             {
-              "rank": 1,
-              "team_id": "lo_kurita",
-              "team": "クリタウォーターガッシュ昭島",
-              "pref": "tokyo",
-              "played": 0,
-              "won": 0,
+              "rank": 3,
+              "team_id": "lo_kamaishi",
+              "team": "日本製鉄釜石シーウェイブス",
+              "pref": "iwate",
+              "played": 2,
+              "won": 1,
               "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
+              "lost": 1,
+              "gd": "+7",
+              "points": 5
             },
             {
-              "rank": 1,
-              "team_id": "lo_chugoku",
-              "team": "中国電力レッドレグリオンズ",
-              "pref": "hiroshima",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
+              "rank": 4,
               "team_id": "lo_yakult",
               "team": "ヤクルトレビンズ戸田",
               "pref": "saitama",
-              "played": 0,
-              "won": 0,
+              "played": 2,
+              "won": 1,
               "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
+              "lost": 1,
+              "gd": "-8",
+              "points": 5
             },
             {
-              "rank": 1,
+              "rank": 5,
+              "team_id": "lo_chugoku",
+              "team": "中国電力レッドレグリオンズ",
+              "pref": "hiroshima",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "-5",
+              "points": 4
+            },
+            {
+              "rank": 6,
+              "team_id": "lo_kurita",
+              "team": "クリタウォーターガッシュ昭島",
+              "pref": "tokyo",
+              "played": 2,
+              "won": 1,
+              "drawn": 0,
+              "lost": 1,
+              "gd": "-9",
+              "points": 4
+            },
+            {
+              "rank": 7,
               "team_id": "lo_leriro",
               "team": "ルリーロ福岡",
               "pref": "fukuoka",
-              "played": 0,
+              "played": 1,
               "won": 0,
               "drawn": 0,
-              "lost": 0,
-              "gd": "0",
-              "points": 0
-            },
-            {
-              "rank": 1,
-              "team_id": "lo_maruwa",
-              "team": "丸和MOMOTARO'S成田",
-              "pref": "chiba",
-              "played": 0,
-              "won": 0,
-              "drawn": 0,
-              "lost": 0,
-              "gd": "0",
+              "lost": 1,
+              "gd": "-34",
               "points": 0
             }
           ]
@@ -2039,7 +2027,7 @@
         "men": {
           "season": "2026-27シーズン（12月6日終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-11",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -2052,142 +2040,131 @@
           "standings": [
             {
               "rank": 1,
-              "team_id": "svm_wdnagoya",
-              "team": "ウルフドッグス名古屋",
-              "pref": "aichi",
-              "played": 14,
-              "won": 12,
-              "lost": 2,
-              "win_pct": ".857",
-              "points": 33
-            },
-            {
-              "rank": 2,
               "team_id": "svm_bluteon",
               "team": "大阪ブルテオン",
               "pref": "osaka",
-              "played": 14,
-              "won": 11,
+              "played": 18,
+              "won": 15,
               "lost": 3,
-              "win_pct": ".786",
-              "points": 33
+              "win_pct": ".830",
+              "points": 45
+            },
+            {
+              "rank": 2,
+              "team_id": "svm_wdnagoya",
+              "team": "ウルフドッグス名古屋",
+              "pref": "aichi",
+              "played": 18,
+              "won": 14,
+              "lost": 4,
+              "win_pct": ".780",
+              "points": 40
             },
             {
               "rank": 3,
               "team_id": "svm_suntory",
               "team": "サントリーサンバーズ大阪",
               "pref": "osaka",
-              "played": 14,
-              "won": 10,
-              "lost": 4,
-              "win_pct": ".714",
-              "points": 30
+              "played": 18,
+              "won": 13,
+              "lost": 5,
+              "win_pct": ".720",
+              "points": 38
             },
             {
               "rank": 4,
               "team_id": "svm_voreas",
               "team": "ヴォレアス北海道",
               "pref": "hokkaido",
-              "played": 14,
-              "won": 9,
-              "lost": 5,
-              "win_pct": ".643",
-              "points": 25
+              "played": 18,
+              "won": 11,
+              "lost": 7,
+              "win_pct": ".610",
+              "points": 32
             },
             {
               "rank": 5,
               "team_id": "svm_jtekt",
               "team": "ジェイテクトSTINGS愛知",
               "pref": "aichi",
-              "played": 14,
-              "won": 8,
-              "lost": 6,
-              "win_pct": ".571",
-              "points": 24
+              "played": 18,
+              "won": 10,
+              "lost": 8,
+              "win_pct": ".560",
+              "points": 30
             },
             {
               "rank": 6,
               "team_id": "svm_sakai",
               "team": "日本製鉄堺ブレイザーズ",
               "pref": "osaka",
-              "played": 14,
-              "won": 6,
-              "lost": 8,
-              "win_pct": ".429",
-              "points": 21
+              "played": 18,
+              "won": 9,
+              "lost": 9,
+              "win_pct": ".500",
+              "points": 30
             },
             {
               "rank": 7,
-              "team_id": "svm_gbears",
-              "team": "東京グレートベアーズ",
-              "pref": "tokyo",
-              "played": 14,
-              "won": 6,
-              "lost": 8,
-              "win_pct": ".429",
-              "points": 20
-            },
-            {
-              "rank": 8,
-              "team_id": "svm_hiroshima",
-              "team": "広島サンダーズ",
-              "pref": "hiroshima",
-              "played": 14,
-              "won": 5,
-              "lost": 9,
-              "win_pct": ".357",
-              "points": 16
-            },
-            {
-              "rank": 9,
               "team_id": "svm_toray",
               "team": "東レアローズ静岡",
               "pref": "shizuoka",
-              "played": 14,
-              "won": 5,
+              "played": 18,
+              "won": 9,
               "lost": 9,
-              "win_pct": ".357",
-              "points": 16
+              "win_pct": ".500",
+              "points": 27
             },
             {
-              "rank": 10,
-              "team_id": "svm_hokkaidoys",
-              "team": "北海道イエロースターズ",
-              "pref": "hokkaido",
-              "played": 14,
-              "won": 5,
-              "lost": 9,
-              "win_pct": ".357",
-              "points": 16
+              "rank": 8,
+              "team_id": "svm_gbears",
+              "team": "東京グレートベアーズ",
+              "pref": "tokyo",
+              "played": 18,
+              "won": 7,
+              "lost": 11,
+              "win_pct": ".390",
+              "points": 24
+            },
+            {
+              "rank": 9,
+              "team_id": "svm_hiroshima",
+              "team": "広島サンダーズ",
+              "pref": "hiroshima",
+              "played": 18,
+              "won": 6,
+              "lost": 12,
+              "win_pct": ".330",
+              "points": 18
             },
             {
               "rank": 11,
-              "team_id": "svm_vcnagano",
-              "team": "VC長野トライデンツ",
-              "pref": "nagano",
-              "played": 14,
-              "won": 4,
-              "lost": 10,
-              "win_pct": ".286",
-              "points": 11
+              "team_id": "svm_hokkaidoys",
+              "team": "北海道イエロースターズ",
+              "pref": "hokkaido",
+              "played": 18,
+              "won": 5,
+              "lost": 13,
+              "win_pct": ".280",
+              "points": 16
             },
             {
               "rank": 12,
               "team_id": "svm_kagoshima",
               "team": "フラーゴラッド鹿児島",
               "pref": "kagoshima",
-              "played": 14,
+              "played": 18,
               "won": 3,
-              "lost": 11,
-              "win_pct": ".214",
-              "points": 7
+              "lost": 15,
+              "win_pct": ".170",
+              "points": 8
             }
           ]
         },
         "women": {
           "season": "2026-27シーズン（12月6日時点・東西総合勝率順）",
           "status": "active",
-          "source_updated_at": "2026-12-11",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -2200,157 +2177,146 @@
           "standings": [
             {
               "rank": 1,
-              "team_id": "svw_hisamitsu",
-              "team": "SAGA久光スプリングス",
-              "pref": "saga",
-              "played": 16,
-              "won": 13,
-              "lost": 3,
-              "win_pct": ".813",
-              "points": 40
-            },
-            {
-              "rank": 2,
               "team_id": "svw_gunma",
               "team": "群馬グリーンウイングス",
               "pref": "gunma",
-              "played": 14,
-              "won": 11,
-              "lost": 3,
-              "win_pct": ".786",
-              "points": 31
+              "played": 18,
+              "won": 13,
+              "lost": 5,
+              "win_pct": ".720",
+              "points": 39
             },
             {
-              "rank": 3,
-              "team_id": "svw_marvelous",
-              "team": "大阪マーヴェラス",
-              "pref": "osaka",
-              "played": 16,
-              "won": 12,
+              "rank": 1,
+              "team_id": "svw_hisamitsu",
+              "team": "SAGA久光スプリングス",
+              "pref": "saga",
+              "played": 20,
+              "won": 16,
               "lost": 4,
-              "win_pct": ".750",
-              "points": 32
+              "win_pct": ".800",
+              "points": 49
             },
             {
-              "rank": 4,
+              "rank": 2,
               "team_id": "svw_kurobe",
               "team": "KUROBEアクアフェアリーズ富山",
               "pref": "toyama",
-              "played": 14,
+              "played": 18,
               "won": 10,
-              "lost": 4,
-              "win_pct": ".714",
+              "lost": 8,
+              "win_pct": ".560",
               "points": 32
             },
             {
-              "rank": 5,
-              "team_id": "svw_himeji",
-              "team": "ヴィクトリーナ姫路",
-              "pref": "hyogo",
-              "played": 16,
-              "won": 11,
-              "lost": 5,
-              "win_pct": ".688",
-              "points": 31
+              "rank": 2,
+              "team_id": "svw_marvelous",
+              "team": "大阪マーヴェラス",
+              "pref": "osaka",
+              "played": 20,
+              "won": 16,
+              "lost": 4,
+              "win_pct": ".800",
+              "points": 42
             },
             {
-              "rank": 6,
+              "rank": 3,
               "team_id": "svw_nec",
               "team": "NECレッドロケッツ川崎",
               "pref": "kanagawa",
-              "played": 14,
-              "won": 9,
-              "lost": 5,
-              "win_pct": ".643",
-              "points": 27
-            },
-            {
-              "rank": 7,
-              "team_id": "svw_kariya",
-              "team": "アリーザ愛知",
-              "pref": "aichi",
-              "played": 16,
+              "played": 18,
               "won": 10,
-              "lost": 6,
-              "win_pct": ".625",
-              "points": 33
-            },
-            {
-              "rank": 8,
-              "team_id": "svw_pfu",
-              "team": "PFUブルーキャッツ石川かほく",
-              "pref": "ishikawa",
-              "played": 16,
-              "won": 8,
               "lost": 8,
-              "win_pct": ".500",
-              "points": 23
+              "win_pct": ".560",
+              "points": 29
             },
             {
-              "rank": 9,
+              "rank": 3,
+              "team_id": "svw_himeji",
+              "team": "ヴィクトリーナ姫路",
+              "pref": "hyogo",
+              "played": 20,
+              "won": 14,
+              "lost": 6,
+              "win_pct": ".700",
+              "points": 39
+            },
+            {
+              "rank": 4,
               "team_id": "svw_astemo",
               "team": "Astemoリヴァーレ茨城",
               "pref": "ibaraki",
-              "played": 16,
-              "won": 7,
+              "played": 20,
+              "won": 11,
               "lost": 9,
-              "win_pct": ".438",
-              "points": 21
+              "win_pct": ".550",
+              "points": 33
             },
             {
-              "rank": 10,
-              "team_id": "svw_ageo",
-              "team": "埼玉上尾メディックス",
-              "pref": "saitama",
-              "played": 14,
-              "won": 4,
-              "lost": 10,
-              "win_pct": ".286",
-              "points": 13
-            },
-            {
-              "rank": 11,
-              "team_id": "svw_okayama",
-              "team": "岡山シーガルズ",
-              "pref": "okayama",
-              "played": 16,
-              "won": 4,
-              "lost": 12,
-              "win_pct": ".250",
-              "points": 12
-            },
-            {
-              "rank": 12,
-              "team_id": "svw_toray",
-              "team": "東レアローズ滋賀",
-              "pref": "shiga",
-              "played": 16,
-              "won": 4,
-              "lost": 12,
-              "win_pct": ".250",
-              "points": 11
-            },
-            {
-              "rank": 13,
+              "rank": 5,
               "team_id": "svw_denso",
               "team": "デンソーエアリービーズ",
               "pref": "fukushima",
-              "played": 16,
-              "won": 4,
-              "lost": 12,
-              "win_pct": ".250",
-              "points": 11
+              "played": 20,
+              "won": 7,
+              "lost": 13,
+              "win_pct": ".350",
+              "points": 22
             },
             {
-              "rank": 14,
+              "rank": 5,
+              "team_id": "svw_pfu",
+              "team": "PFUブルーキャッツ石川かほく",
+              "pref": "ishikawa",
+              "played": 20,
+              "won": 9,
+              "lost": 11,
+              "win_pct": ".450",
+              "points": 28
+            },
+            {
+              "rank": 6,
+              "team_id": "svw_ageo",
+              "team": "埼玉上尾メディックス",
+              "pref": "saitama",
+              "played": 18,
+              "won": 5,
+              "lost": 13,
+              "win_pct": ".280",
+              "points": 16
+            },
+            {
+              "rank": 6,
+              "team_id": "svw_toray",
+              "team": "東レアローズ滋賀",
+              "pref": "shiga",
+              "played": 20,
+              "won": 7,
+              "lost": 13,
+              "win_pct": ".350",
+              "points": 18
+            },
+            {
+              "rank": 7,
               "team_id": "svw_aranmare",
               "team": "アランマーレ秋田庄内",
               "pref": "akita",
-              "played": 16,
-              "won": 1,
-              "lost": 15,
-              "win_pct": ".063",
-              "points": 4
+              "played": 20,
+              "won": 2,
+              "lost": 18,
+              "win_pct": ".100",
+              "points": 8
+            },
+            {
+              "rank": 7,
+              "team_id": "svw_okayama",
+              "team": "岡山シーガルズ",
+              "pref": "okayama",
+              "played": 20,
+              "won": 4,
+              "lost": 16,
+              "win_pct": ".200",
+              "points": 12
             }
           ]
         }
@@ -2465,7 +2431,7 @@
         "women": {
           "season": "2026-27 SV.LEAGUE GROWTH（12月6日終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-11",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -2478,69 +2444,69 @@
           "standings": [
             {
               "rank": 1,
-              "team_id": "vw_gifu",
-              "team": "JAぎふリオレーナ",
-              "pref": "gifu",
-              "played": 14,
-              "won": 9,
-              "lost": 5,
-              "win_pct": ".643",
-              "points": 27
-            },
-            {
-              "rank": 2,
               "team_id": "vw_shinshu",
               "team": "信州ブリリアントアリーズ",
               "pref": "nagano",
-              "played": 14,
-              "won": 9,
-              "lost": 5,
-              "win_pct": ".643",
-              "points": 26
+              "played": 18,
+              "won": 12,
+              "lost": 6,
+              "win_pct": ".670",
+              "points": 35
+            },
+            {
+              "rank": 2,
+              "team_id": "vw_gifu",
+              "team": "JAぎふリオレーナ",
+              "pref": "gifu",
+              "played": 18,
+              "won": 11,
+              "lost": 7,
+              "win_pct": ".610",
+              "points": 34
             },
             {
               "rank": 3,
               "team_id": "vw_fukuoka",
               "team": "カノアラウレアーズ福岡",
               "pref": "fukuoka",
-              "played": 14,
-              "won": 8,
-              "lost": 6,
-              "win_pct": ".571",
-              "points": 21
+              "played": 18,
+              "won": 9,
+              "lost": 9,
+              "win_pct": ".500",
+              "points": 25
             },
             {
               "rank": 4,
               "team_id": "vw_sendai",
               "team": "リガーレ仙台",
               "pref": "miyagi",
-              "played": 14,
-              "won": 7,
-              "lost": 7,
-              "win_pct": ".500",
-              "points": 23
+              "played": 18,
+              "won": 8,
+              "lost": 10,
+              "win_pct": ".440",
+              "points": 25
             },
             {
               "rank": 5,
               "team_id": "vw_hamamatsu",
               "team": "ブレス浜松",
               "pref": "shizuoka",
-              "played": 14,
-              "won": 5,
-              "lost": 9,
-              "win_pct": ".357",
-              "points": 18
+              "played": 18,
+              "won": 7,
+              "lost": 11,
+              "win_pct": ".390",
+              "points": 23
             },
             {
               "rank": 6,
               "team_id": "vw_kumamoto",
               "team": "フォレストリーヴズ熊本",
               "pref": "kumamoto",
-              "played": 14,
-              "won": 4,
-              "lost": 10,
-              "win_pct": ".286",
-              "points": 11
+              "played": 18,
+              "won": 7,
+              "lost": 11,
+              "win_pct": ".390",
+              "points": 20
             }
           ]
         }
@@ -2719,7 +2685,7 @@
         "asia": {
           "season": "2026-27シーズン（12月上旬時点）",
           "status": "active",
-          "source_updated_at": "2026-12-11",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -2735,66 +2701,66 @@
               "team_id": "al_redeagles",
               "team": "レッドイーグルス北海道",
               "pref": "hokkaido",
-              "played": 19,
-              "won": 13,
-              "lost": 6,
-              "gd": "+29",
-              "points": 39
+              "played": 23,
+              "won": 14,
+              "lost": 1,
+              "gd": "0",
+              "points": 48
             },
             {
               "rank": 2,
-              "team_id": "al_grits",
-              "team": "横浜GRITS",
-              "pref": "kanagawa",
-              "played": 21,
-              "won": 12,
-              "lost": 9,
-              "gd": "+7",
-              "points": 37
-            },
-            {
-              "rank": 3,
               "team_id": "al_icebucks",
               "team": "H.C.栃木日光アイスバックス",
               "pref": "tochigi",
-              "played": 17,
-              "won": 12,
-              "lost": 5,
-              "gd": "+10",
-              "points": 33
+              "played": 21,
+              "won": 13,
+              "lost": 0,
+              "gd": "0",
+              "points": 45
+            },
+            {
+              "rank": 3,
+              "team_id": "al_grits",
+              "team": "横浜GRITS",
+              "pref": "kanagawa",
+              "played": 23,
+              "won": 9,
+              "lost": 1,
+              "gd": "0",
+              "points": 37
             },
             {
               "rank": 4,
               "team_id": "al_freeblades",
               "team": "東北フリーブレイズ",
               "pref": "aomori",
-              "played": 17,
-              "won": 9,
-              "lost": 8,
-              "gd": "+4",
-              "points": 29
+              "played": 21,
+              "won": 10,
+              "lost": 0,
+              "gd": "0",
+              "points": 32
             },
             {
               "rank": 5,
               "team_id": "al_anyang",
               "team": "HLアニャン",
               "pref": "overseas",
-              "played": 19,
-              "won": 9,
-              "lost": 10,
-              "gd": "+1",
-              "points": 26
+              "played": 21,
+              "won": 7,
+              "lost": 1,
+              "gd": "0",
+              "points": 30
             },
             {
               "rank": 6,
               "team_id": "al_kobe",
               "team": "スターズ神戸",
               "pref": "hyogo",
-              "played": 21,
+              "played": 25,
               "won": 2,
-              "lost": 19,
-              "gd": "-51",
-              "points": 7
+              "lost": 1,
+              "gd": "0",
+              "points": 9
             }
           ]
         }
