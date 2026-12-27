@@ -227,7 +227,7 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
 def normalize_text(text: str) -> str:
     """全角半角・空白・記号ゆらぎを吸収してチーム名照合精度を高める。"""
     s = unicodedata.normalize("NFKC", text or "")
-    s = re.sub(r"[\s　・\.\-‐−_（）()\[\]]+", "", s)
+    s = re.sub(r"[\s ・\.\-‐−_（）()\[\]]+", "", s)
     return s.lower()
 
 
@@ -316,21 +316,18 @@ def extract_rows_from_tables(
     parser_kind: str,
 ) -> List[Dict[str, Any]]:
     """
-    ページ内のすべての <table> を走査し、対象ディビジョンのチーム名が
-    最も多くヒットするテーブルから順位行を抽出する。
+    ページ内のすべての <table> を走査し、対象ディビジョンのチーム名を
+    地区別テーブルなどに分割されていてもすべて合算して抽出する。
     """
-    best_rows: List[Dict[str, Any]] = []
+    merged_rows: List[Dict[str, Any]] = []
+    seen_team_ids = set()
 
     for table in soup.find_all("table"):
-        # ヘッダー列名を解析して列インデックスのヒントを得る
         header_cells = [
             unicodedata.normalize("NFKC", th.get_text(" ", strip=True))
             for th in table.find_all("th")
         ]
         col_hints = detect_column_hints(header_cells)
-
-        parsed_rows: List[Dict[str, Any]] = []
-        seen_team_ids = set()
 
         for tr in table.find_all("tr"):
             cells = [
@@ -340,7 +337,6 @@ def extract_rows_from_tables(
             if len(cells) < 4:
                 continue
 
-            # どのセルにチーム名が入っているか自動検出
             matched_team = None
             team_col_idx = -1
             for idx, txt in enumerate(cells[:4]):
@@ -359,18 +355,15 @@ def extract_rows_from_tables(
                 team=matched_team,
                 col_hints=col_hints,
                 parser_kind=parser_kind,
-                fallback_rank=len(parsed_rows) + 1,
+                fallback_rank=len(merged_rows) + 1,
             )
             if row_obj is not None:
                 seen_team_ids.add(matched_team["id"])
-                parsed_rows.append(row_obj)
+                merged_rows.append(row_obj)
 
-        if len(parsed_rows) > len(best_rows):
-            best_rows = parsed_rows
-
-    # 順位昇順で整列し、連番を再保証
-    best_rows.sort(key=lambda r: r["rank"])
-    return best_rows
+    # 順位昇順で整列し直す
+    merged_rows.sort(key=lambda r: r["rank"])
+    return merged_rows
 
 
 def detect_column_hints(headers: List[str]) -> Dict[str, int]:
