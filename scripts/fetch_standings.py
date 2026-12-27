@@ -175,6 +175,23 @@ def normalize_text(text: str) -> str:
     return s.lower()
 
 
+def clean_season_label(raw_season: str, fallback_year: int) -> str:
+    """season表記から「12月9日時点・」「12月上旬時点」「第21節終了時点」等の古い日付部分を自動除去する。"""
+    s = (raw_season or f"{fallback_year}シーズン").strip()
+    # カッコ内の日付・節数表記を削除
+    s = re.sub(
+        r"(?:\d+月(?:\d+日|上旬|中旬|下旬)|第\d+節終了?)時点[・、\s]*",
+        "",
+        s,
+    )
+    # 中身が空になったカッコ（）を削除
+    s = re.sub(r"（\s*）|\(\s*\)", "", s)
+    # 先頭や末尾に残った不要な区切り文字を整える
+    s = re.sub(r"（[・、\s]+", "（", s)
+    s = re.sub(r"[・、\s]+）", "）", s)
+    return s.strip()
+
+
 def build_team_matcher(
     master_data: Dict[str, Any], league_id: str, division_id: str
 ) -> List[Tuple[str, Dict[str, Any]]]:
@@ -629,8 +646,11 @@ def main() -> int:
             existing_div = standings_data["leagues"][league_id]["divisions"].get(
                 div_id, {}
             )
+            cleaned_season = clean_season_label(
+                existing_div.get("season", ""), now_jst.year
+            )
             standings_data["leagues"][league_id]["divisions"][div_id] = {
-                "season": existing_div.get("season", f"{now_jst.year}シーズン"),
+                "season": cleaned_season,
                 "status": "active",
                 "source_updated_at": today_str,
                 "columns": src["columns"],
