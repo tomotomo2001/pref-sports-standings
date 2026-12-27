@@ -318,12 +318,6 @@ def extract_rows_from_tables(
                 unicodedata.normalize("NFKC", td.get_text(" ", strip=True))
                 for td in tr.find_all(["td", "th"])
             ]
-            # ▼ デバッグ出力（bleague/b1の8位・9位周辺を確認）
-            if parser_kind == "win_pct_gb" and any(
-                k in " ".join(cells) for k in ("宇都宮", "茨城", "島根", "滋賀")
-            ):
-                print(f"[DEBUG b1] len={len(cells)} cells={cells[:8]}")
-
             if len(cells) < 4:
                 continue
 
@@ -486,15 +480,17 @@ def build_row_object(
         }
 
     if parser_kind == "win_pct_gb":
-        # Bリーグ：試合・勝・敗・勝率・ゲーム差
-        played = parse_int(get_by_hint("played") or (right_cells[0] if len(right_cells) > 0 else ""))
-        won = parse_int(get_by_hint("won") or (right_cells[1] if len(right_cells) > 1 else ""))
-        lost = parse_int(get_by_hint("lost") or (right_cells[2] if len(right_cells) > 2 else ""))
-        win_pct = parse_float_pct(get_by_hint("win_pct") or (right_cells[3] if len(right_cells) > 3 else ""))
-        gb = (get_by_hint("gb") or (right_cells[4] if len(right_cells) > 4 else "-")).strip() or "-"
+        # Bリーグ：公式サイトは [順位, クラブ, 勝, 負, 勝率, 差, ..., 試合数] の順
+        won = parse_int(get_by_hint("won") or (right_cells[0] if len(right_cells) > 0 else ""))
+        lost = parse_int(get_by_hint("lost") or (right_cells[1] if len(right_cells) > 1 else ""))
+        win_pct = parse_float_pct(get_by_hint("win_pct") or (right_cells[2] if len(right_cells) > 2 else ""))
+        gb = (get_by_hint("gb") or (right_cells[3] if len(right_cells) > 3 else "-")).strip() or "-"
+        played = parse_int(get_by_hint("played") or "")
 
-        if any(v is None or v < 0 for v in (played, won, lost)):
+        if won is None or lost is None or won < 0 or lost < 0:
             return None
+        if played is None or played < (won + lost):
+            played = won + lost
         if win_pct is None:
             denom = won + lost
             win_pct = f"{(won / denom):.3f}"[1:] if denom > 0 else ".000"
