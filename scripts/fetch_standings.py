@@ -195,7 +195,8 @@ def match_team(
     raw_name: str, matcher: List[Tuple[str, Dict[str, Any]]]
 ) -> Optional[Dict[str, Any]]:
     norm = normalize_text(raw_name)
-    if not norm:
+    # 1文字以下や数字のみのセル（順位 "8", "9" 等）は誤一致（例: 仙台89ERS）を防ぐため除外
+    if len(norm) < 2 or norm.isdigit():
         return None
     for key, team in matcher:
         if key == norm:
@@ -266,10 +267,6 @@ def extract_rows_from_tables(
             if len(cells) < 4:
                 continue
 
-            is_target_debug = parser_kind == "win_pct_gb" and any(
-                k in " ".join(cells) for k in ("宇都宮", "茨城", "島根", "滋賀")
-            )
-
             matched_team = None
             team_col_idx = -1
             for idx, txt in enumerate(cells[:5]):
@@ -278,11 +275,6 @@ def extract_rows_from_tables(
                     matched_team = t
                     team_col_idx = idx
                     break
-
-            if is_target_debug:
-                tid = matched_team["id"] if matched_team else None
-                dup = tid in seen_team_ids if tid else False
-                print(f"[TRACE b1] team_col={team_col_idx} matched={tid} dup={dup} cells={cells[:6]}")
 
             if matched_team is None or matched_team["id"] in seen_team_ids:
                 continue
@@ -295,9 +287,6 @@ def extract_rows_from_tables(
                 parser_kind=parser_kind,
                 fallback_rank=len(merged_rows) + 1,
             )
-            if is_target_debug:
-                print(f"[TRACE b1] row_obj={'OK' if row_obj else 'NONE'} for {matched_team['id']}")
-
             if row_obj is not None:
                 seen_team_ids.add(matched_team["id"])
                 merged_rows.append(row_obj)
