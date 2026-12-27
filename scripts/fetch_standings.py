@@ -480,20 +480,17 @@ def build_row_object(
         }
 
     if parser_kind == "win_pct_gb":
-        # Bリーグ：公式サイトは [順位, クラブ, 勝, 負, 勝率, 差, ..., 試合数] の順
-        won = parse_int(get_by_hint("won") or (right_cells[0] if len(right_cells) > 0 else ""))
-        lost = parse_int(get_by_hint("lost") or (right_cells[1] if len(right_cells) > 1 else ""))
-        win_pct = parse_float_pct(get_by_hint("win_pct") or (right_cells[2] if len(right_cells) > 2 else ""))
-        gb = (get_by_hint("gb") or (right_cells[3] if len(right_cells) > 3 else "-")).strip() or "-"
-        played = parse_int(get_by_hint("played") or "")
+        # Bリーグ：公式サイトは [順位, クラブ, 勝, 負, 勝率, 差, ...] の固定順
+        won = parse_int(right_cells[0]) if len(right_cells) > 0 else None
+        lost = parse_int(right_cells[1]) if len(right_cells) > 1 else None
+        win_pct = parse_float_pct(right_cells[2]) if len(right_cells) > 2 else None
+        gb = (right_cells[3] if len(right_cells) > 3 else "-").strip() or "-"
 
         if won is None or lost is None or won < 0 or lost < 0:
             return None
-        if played is None or played < (won + lost):
-            played = won + lost
+        played = won + lost
         if win_pct is None:
-            denom = won + lost
-            win_pct = f"{(won / denom):.3f}"[1:] if denom > 0 else ".000"
+            win_pct = f"{(won / played):.3f}"[1:] if played > 0 else ".000"
 
         return {
             "rank": rank,
