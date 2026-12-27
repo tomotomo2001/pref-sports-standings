@@ -2896,7 +2896,7 @@ window.PSS_FALLBACK_MASTER = {
 
 window.PSS_FALLBACK_STANDINGS = {
   "updated_at": "2026-12-28",
-  "updated_at_jst": "2026-12-28 00:39 JST",
+  "updated_at_jst": "2026-12-28 00:48 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -3847,6 +3847,50 @@ window.PSS_FALLBACK_STANDINGS = {
             },
             {
               "rank": 15,
+              "team_id": "b1_shimane",
+              "team": "島根スサノオマジック",
+              "pref": "shimane",
+              "played": 26,
+              "won": 13,
+              "lost": 13,
+              "win_pct": ".500",
+              "gb": "9"
+            },
+            {
+              "rank": 16,
+              "team_id": "b1_ibaraki",
+              "team": "茨城ロボッツ",
+              "pref": "ibaraki",
+              "played": 28,
+              "won": 13,
+              "lost": 15,
+              "win_pct": ".464",
+              "gb": "9"
+            },
+            {
+              "rank": 17,
+              "team_id": "b1_shiga",
+              "team": "滋賀レイクス",
+              "pref": "shiga",
+              "played": 25,
+              "won": 11,
+              "lost": 14,
+              "win_pct": ".440",
+              "gb": "10.5"
+            },
+            {
+              "rank": 18,
+              "team_id": "b1_utsunomiya",
+              "team": "宇都宮ブレックス",
+              "pref": "tochigi",
+              "played": 26,
+              "won": 11,
+              "lost": 15,
+              "win_pct": ".423",
+              "gb": "10"
+            },
+            {
+              "rank": 19,
               "team_id": "b1_kawasaki",
               "team": "川崎ブレイブサンダース",
               "pref": "kanagawa",
@@ -3857,7 +3901,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "12"
             },
             {
-              "rank": 16,
+              "rank": 20,
               "team_id": "b1_yokohama",
               "team": "横浜ビー・コルセアーズ",
               "pref": "kanagawa",
@@ -3868,7 +3912,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "13"
             },
             {
-              "rank": 17,
+              "rank": 21,
               "team_id": "b1_shinshu",
               "team": "信州ブレイブウォリアーズ",
               "pref": "nagano",
@@ -3879,7 +3923,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "14.5"
             },
             {
-              "rank": 18,
+              "rank": 22,
               "team_id": "b1_akita",
               "team": "秋田ノーザンハピネッツ",
               "pref": "akita",
@@ -3890,7 +3934,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "14.5"
             },
             {
-              "rank": 19,
+              "rank": 23,
               "team_id": "b1_achiba",
               "team": "アルティーリ千葉",
               "pref": "chiba",
@@ -3901,7 +3945,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "15"
             },
             {
-              "rank": 20,
+              "rank": 24,
               "team_id": "b1_kobe",
               "team": "神戸ストークス",
               "pref": "hyogo",
@@ -3912,7 +3956,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "17.5"
             },
             {
-              "rank": 21,
+              "rank": 25,
               "team_id": "b1_osaka",
               "team": "大阪エヴェッサ",
               "pref": "osaka",
@@ -3923,7 +3967,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "18"
             },
             {
-              "rank": 22,
+              "rank": 26,
               "team_id": "b1_saga",
               "team": "佐賀バルーナーズ",
               "pref": "saga",
