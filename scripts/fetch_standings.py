@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-日本プロスポーツ9大リーグ 順位データ自動取得・更新スクリプト
+日本プロスポーツ8大リーグ 順位データ自動取得・更新スクリプト
 ファイル：scripts/fetch_standings.py
 
 【役割】
-- 対象9競技（全17ディビジョン）の公式順位ページから最新順位テーブルを取得し、
+- 対象8競技（全16ディビジョン）の公式順位ページから最新順位テーブルを取得し、
   data/standings_data.json を安全に自動更新します。
 - GitHub Actions（毎日 JST 03:00 自動実行）および手動実行に対応しています。
 
@@ -61,8 +61,9 @@ REQUEST_TIMEOUT_SEC = 20
 
 
 # =============================================================================
-# ▼ 対象9競技・17ディビジョンの公開順位表URL定義
+# ▼ 対象8競技・16ディビジョンの公開順位表URL定義
 #   ※ シーズン替わりや公式サイトリニューアルでURLが変わった場合はここを修正してください。
+#   ※ Tリーグは除外済み。
 # =============================================================================
 LEAGUE_SOURCES: List[Dict[str, Any]] = [
     # 1. サッカー（Jリーグ）
@@ -111,7 +112,7 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
     {
         "league": "npb",
         "division": "central",
-        "url": "https://npb.jp/bis/standings/",
+        "url": "https://npb.jp/bis/2026/stats/",
         "columns": ["rank", "team", "played", "won", "lost", "drawn", "win_pct", "gb"],
         "min_teams": 6,
         "parser": "npb_table",
@@ -119,7 +120,7 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
     {
         "league": "npb",
         "division": "pacific",
-        "url": "https://npb.jp/bis/standings/",
+        "url": "https://npb.jp/bis/2026/stats/",
         "columns": ["rank", "team", "played", "won", "lost", "drawn", "win_pct", "gb"],
         "min_teams": 6,
         "parser": "npb_table",
@@ -137,7 +138,7 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
     {
         "league": "leagueone",
         "division": "d1",
-        "url": "https://league-one.jp/standings/",
+        "url": "https://league-one.jp/standings/?year=2026&t1=0",
         "columns": ["rank", "team", "played", "won", "drawn", "lost", "gd", "points"],
         "min_teams": 8,
         "parser": "soccer_points",
@@ -145,7 +146,7 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
     {
         "league": "leagueone",
         "division": "d2",
-        "url": "https://league-one.jp/standings/d2/",
+        "url": "https://league-one.jp/standings/?year=2026&t1=1",
         "columns": ["rank", "team", "played", "won", "drawn", "lost", "gd", "points"],
         "min_teams": 6,
         "parser": "soccer_points",
@@ -153,16 +154,16 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
     {
         "league": "leagueone",
         "division": "d3",
-        "url": "https://league-one.jp/standings/d3/",
+        "url": "https://league-one.jp/standings/?year=2026&t1=2",
         "columns": ["rank", "team", "played", "won", "drawn", "lost", "gd", "points"],
         "min_teams": 4,
         "parser": "soccer_points",
     },
-    # 6. バレーボール（SVリーグ）
+    # 6. バレーボール（大同生命SV.LEAGUE）
     {
         "league": "svleague",
         "division": "men",
-        "url": "https://www.svleague.jp/ja/sv_men/standings",
+        "url": "https://www.svleague.jp/match/sv/men/standings/",
         "columns": ["rank", "team", "played", "won", "lost", "win_pct", "points"],
         "min_teams": 6,
         "parser": "volley_table",
@@ -170,16 +171,16 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
     {
         "league": "svleague",
         "division": "women",
-        "url": "https://www.svleague.jp/ja/sv_women/standings",
+        "url": "https://www.svleague.jp/match/sv/women/standings/",
         "columns": ["rank", "team", "played", "won", "lost", "win_pct", "points"],
         "min_teams": 8,
         "parser": "volley_table",
     },
-    # 7. バレーボール（Vリーグ）
+    # 7. バレーボール（大同生命SV.LEAGUE GROWTH / 旧vleague枠）
     {
         "league": "vleague",
         "division": "men",
-        "url": "https://www.svleague.jp/ja/v_men/standings",
+        "url": "https://www.svleague.jp/match/svg/men/standings/",
         "columns": ["rank", "team", "played", "won", "lost", "win_pct", "points"],
         "min_teams": 8,
         "parser": "volley_table",
@@ -187,33 +188,16 @@ LEAGUE_SOURCES: List[Dict[str, Any]] = [
     {
         "league": "vleague",
         "division": "women",
-        "url": "https://www.svleague.jp/ja/v_women/standings",
+        "url": "https://www.svleague.jp/match/svg/women/standings/",
         "columns": ["rank", "team", "played", "won", "lost", "win_pct", "points"],
         "min_teams": 6,
         "parser": "volley_table",
     },
-    # 8. 卓球（Tリーグ）
-    {
-        "league": "tleague",
-        "division": "men",
-        "url": "https://tleague.jp/standings/",
-        "columns": ["rank", "team", "played", "won", "lost", "points"],
-        "min_teams": 4,
-        "parser": "points_nodraw",
-    },
-    {
-        "league": "tleague",
-        "division": "women",
-        "url": "https://tleague.jp/standings/",
-        "columns": ["rank", "team", "played", "won", "lost", "points"],
-        "min_teams": 4,
-        "parser": "points_nodraw",
-    },
-    # 9. アイスホッケー（アジアリーグアイスホッケー）
+    # 8. アイスホッケー（アジアリーグアイスホッケー）
     {
         "league": "alhockey",
         "division": "asia",
-        "url": "https://www.alhockey.com/standings/",
+        "url": "https://asiaicehockey.com/standings",
         "columns": ["rank", "team", "played", "won", "lost", "gd", "points"],
         "min_teams": 4,
         "parser": "hockey_points",
@@ -508,7 +492,7 @@ def build_row_object(
         }
 
     if parser_kind == "volley_table":
-        # SVリーグ / Vリーグ：試合・勝・敗・勝率・ポイント
+        # SVリーグ / SV.LEAGUE GROWTH：試合・勝・敗・勝率・ポイント
         played = parse_int(get_by_hint("played") or (right_cells[0] if len(right_cells) > 0 else ""))
         won = parse_int(get_by_hint("won") or (right_cells[1] if len(right_cells) > 1 else ""))
         lost = parse_int(get_by_hint("lost") or (right_cells[2] if len(right_cells) > 2 else ""))
@@ -534,7 +518,6 @@ def build_row_object(
         }
 
     if parser_kind == "points_nodraw":
-        # Tリーグ：試合・勝・敗・勝点
         played = parse_int(get_by_hint("played") or (right_cells[0] if len(right_cells) > 0 else ""))
         won = parse_int(get_by_hint("won") or (right_cells[1] if len(right_cells) > 1 else ""))
         lost = parse_int(get_by_hint("lost") or (right_cells[2] if len(right_cells) > 2 else ""))
@@ -649,7 +632,7 @@ def write_fallback_js(
 # =============================================================================
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="日本プロスポーツ9大リーグ順位データ自動更新スクリプト"
+        description="日本プロスポーツ8大リーグ順位データ自動更新スクリプト"
     )
     parser.add_argument(
         "--dry-run",
