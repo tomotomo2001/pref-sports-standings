@@ -2895,8 +2895,8 @@ window.PSS_FALLBACK_MASTER = {
 };
 
 window.PSS_FALLBACK_STANDINGS = {
-  "updated_at": "2026-12-27",
-  "updated_at_jst": "2026-12-27 23:48 JST",
+  "updated_at": "2026-12-28",
+  "updated_at_jst": "2026-12-28 00:08 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -2905,7 +2905,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j1": {
           "season": "2026/27シーズン（12月上旬時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -3162,7 +3162,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j2": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -3419,7 +3419,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j3": {
           "season": "2026/27シーズン（第21節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -3680,7 +3680,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "b1": {
           "season": "2026-27 B.PREMIER（12月9日時点・東西総合勝率順）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -3693,17 +3693,6 @@ window.PSS_FALLBACK_STANDINGS = {
           "standings": [
             {
               "rank": 1,
-              "team_id": "b1_sendai",
-              "team": "仙台89ERS",
-              "pref": "miyagi",
-              "played": 26,
-              "won": 21,
-              "lost": 5,
-              "win_pct": ".808",
-              "gb": "--"
-            },
-            {
-              "rank": 1,
               "team_id": "b1_nagoyad",
               "team": "名古屋ダイヤモンドドルフィンズ",
               "pref": "aichi",
@@ -3712,17 +3701,6 @@ window.PSS_FALLBACK_STANDINGS = {
               "lost": 3,
               "win_pct": ".875",
               "gb": "--"
-            },
-            {
-              "rank": 2,
-              "team_id": "b1_gunma",
-              "team": "群馬クレインサンダーズ",
-              "pref": "gunma",
-              "played": 26,
-              "won": 20,
-              "lost": 6,
-              "win_pct": ".769",
-              "gb": "1"
             },
             {
               "rank": 2,
@@ -3737,6 +3715,28 @@ window.PSS_FALLBACK_STANDINGS = {
             },
             {
               "rank": 3,
+              "team_id": "b1_sendai",
+              "team": "仙台89ERS",
+              "pref": "miyagi",
+              "played": 26,
+              "won": 21,
+              "lost": 5,
+              "win_pct": ".808",
+              "gb": "--"
+            },
+            {
+              "rank": 4,
+              "team_id": "b1_gunma",
+              "team": "群馬クレインサンダーズ",
+              "pref": "gunma",
+              "played": 26,
+              "won": 20,
+              "lost": 6,
+              "win_pct": ".769",
+              "gb": "1"
+            },
+            {
+              "rank": 5,
               "team_id": "b1_alvark",
               "team": "アルバルク東京",
               "pref": "tokyo",
@@ -3747,18 +3747,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "0.5"
             },
             {
-              "rank": 3,
-              "team_id": "b1_kyoto",
-              "team": "京都ハンナリーズ",
-              "pref": "kyoto",
-              "played": 26,
-              "won": 16,
-              "lost": 10,
-              "win_pct": ".615",
-              "gb": "6"
-            },
-            {
-              "rank": 4,
+              "rank": 6,
               "team_id": "b1_shibuya",
               "team": "サンロッカーズ東京",
               "pref": "tokyo",
@@ -3769,7 +3758,18 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "1.5"
             },
             {
-              "rank": 4,
+              "rank": 7,
+              "team_id": "b1_kyoto",
+              "team": "京都ハンナリーズ",
+              "pref": "kyoto",
+              "played": 26,
+              "won": 16,
+              "lost": 10,
+              "win_pct": ".615",
+              "gb": "6"
+            },
+            {
+              "rank": 8,
               "team_id": "b1_sanen",
               "team": "三遠ネオフェニックス",
               "pref": "aichi",
@@ -3780,18 +3780,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "6.5"
             },
             {
-              "rank": 5,
-              "team_id": "b1_toyama",
-              "team": "富山グラウジーズ",
-              "pref": "toyama",
-              "played": 27,
-              "won": 15,
-              "lost": 12,
-              "win_pct": ".556",
-              "gb": "6.5"
-            },
-            {
-              "rank": 5,
+              "rank": 9,
               "team_id": "b1_mikawa",
               "team": "シーホース三河",
               "pref": "aichi",
@@ -3802,18 +3791,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "7"
             },
             {
-              "rank": 6,
-              "team_id": "b1_hokkaido",
-              "team": "レバンガ北海道",
-              "pref": "hokkaido",
-              "played": 27,
-              "won": 15,
-              "lost": 12,
-              "win_pct": ".556",
-              "gb": "6.5"
-            },
-            {
-              "rank": 6,
+              "rank": 10,
               "team_id": "b1_ryukyu",
               "team": "琉球ゴールデンキングス",
               "pref": "okinawa",
@@ -3824,18 +3802,29 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "7.5"
             },
             {
-              "rank": 7,
-              "team_id": "b1_chibajets",
-              "team": "千葉ジェッツ",
-              "pref": "chiba",
-              "played": 29,
+              "rank": 11,
+              "team_id": "b1_toyama",
+              "team": "富山グラウジーズ",
+              "pref": "toyama",
+              "played": 27,
               "won": 15,
-              "lost": 14,
-              "win_pct": ".517",
-              "gb": "7.5"
+              "lost": 12,
+              "win_pct": ".556",
+              "gb": "6.5"
             },
             {
-              "rank": 7,
+              "rank": 12,
+              "team_id": "b1_hokkaido",
+              "team": "レバンガ北海道",
+              "pref": "hokkaido",
+              "played": 27,
+              "won": 15,
+              "lost": 12,
+              "win_pct": ".556",
+              "gb": "6.5"
+            },
+            {
+              "rank": 13,
               "team_id": "b1_nagasaki",
               "team": "長崎ヴェルカ",
               "pref": "nagasaki",
@@ -3846,7 +3835,18 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "8"
             },
             {
-              "rank": 10,
+              "rank": 14,
+              "team_id": "b1_chibajets",
+              "team": "千葉ジェッツ",
+              "pref": "chiba",
+              "played": 29,
+              "won": 15,
+              "lost": 14,
+              "win_pct": ".517",
+              "gb": "7.5"
+            },
+            {
+              "rank": 15,
               "team_id": "b1_kawasaki",
               "team": "川崎ブレイブサンダース",
               "pref": "kanagawa",
@@ -3857,18 +3857,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "12"
             },
             {
-              "rank": 10,
-              "team_id": "b1_shinshu",
-              "team": "信州ブレイブウォリアーズ",
-              "pref": "nagano",
-              "played": 27,
-              "won": 8,
-              "lost": 19,
-              "win_pct": ".296",
-              "gb": "14.5"
-            },
-            {
-              "rank": 11,
+              "rank": 16,
               "team_id": "b1_yokohama",
               "team": "横浜ビー・コルセアーズ",
               "pref": "kanagawa",
@@ -3879,18 +3868,18 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "13"
             },
             {
-              "rank": 11,
-              "team_id": "b1_kobe",
-              "team": "神戸ストークス",
-              "pref": "hyogo",
+              "rank": 17,
+              "team_id": "b1_shinshu",
+              "team": "信州ブレイブウォリアーズ",
+              "pref": "nagano",
               "played": 27,
-              "won": 5,
-              "lost": 22,
-              "win_pct": ".185",
-              "gb": "17.5"
+              "won": 8,
+              "lost": 19,
+              "win_pct": ".296",
+              "gb": "14.5"
             },
             {
-              "rank": 12,
+              "rank": 18,
               "team_id": "b1_akita",
               "team": "秋田ノーザンハピネッツ",
               "pref": "akita",
@@ -3901,18 +3890,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "14.5"
             },
             {
-              "rank": 12,
-              "team_id": "b1_osaka",
-              "team": "大阪エヴェッサ",
-              "pref": "osaka",
-              "played": 26,
-              "won": 4,
-              "lost": 22,
-              "win_pct": ".154",
-              "gb": "18"
-            },
-            {
-              "rank": 13,
+              "rank": 19,
               "team_id": "b1_achiba",
               "team": "アルティーリ千葉",
               "pref": "chiba",
@@ -3923,7 +3901,29 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "15"
             },
             {
-              "rank": 13,
+              "rank": 20,
+              "team_id": "b1_kobe",
+              "team": "神戸ストークス",
+              "pref": "hyogo",
+              "played": 27,
+              "won": 5,
+              "lost": 22,
+              "win_pct": ".185",
+              "gb": "17.5"
+            },
+            {
+              "rank": 21,
+              "team_id": "b1_osaka",
+              "team": "大阪エヴェッサ",
+              "pref": "osaka",
+              "played": 26,
+              "won": 4,
+              "lost": 22,
+              "win_pct": ".154",
+              "gb": "18"
+            },
+            {
+              "rank": 22,
               "team_id": "b1_saga",
               "team": "佐賀バルーナーズ",
               "pref": "saga",
@@ -3938,7 +3938,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "b2": {
           "season": "2026-27 B.ONE（12月上旬時点・総合勝率順）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -3961,29 +3961,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "--"
             },
             {
-              "rank": 1,
-              "team_id": "b2_tubc",
-              "team": "東京ユナイテッドBC",
-              "pref": "tokyo",
-              "played": 29,
-              "won": 21,
-              "lost": 8,
-              "win_pct": ".724",
-              "gb": "--"
-            },
-            {
-              "rank": 1,
-              "team_id": "b2_yokohamaex",
-              "team": "横浜エクセレンス",
-              "pref": "kanagawa",
-              "played": 29,
-              "won": 20,
-              "lost": 9,
-              "win_pct": ".690",
-              "gb": "--"
-            },
-            {
-              "rank": 1,
+              "rank": 2,
               "team_id": "b2_okayama",
               "team": "トライフープ岡山",
               "pref": "okayama",
@@ -3994,51 +3972,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "--"
             },
             {
-              "rank": 1,
-              "team_id": "b2_kumamoto",
-              "team": "熊本ヴォルターズ",
-              "pref": "kumamoto",
-              "played": 29,
-              "won": 19,
-              "lost": 10,
-              "win_pct": ".655",
-              "gb": "--"
-            },
-            {
-              "rank": 2,
-              "team_id": "b2_iwate",
-              "team": "岩手ビッグブルズ",
-              "pref": "iwate",
-              "played": 29,
-              "won": 19,
-              "lost": 10,
-              "win_pct": ".655",
-              "gb": "6.5"
-            },
-            {
-              "rank": 2,
-              "team_id": "b2_saitama",
-              "team": "さいたまブロンコス",
-              "pref": "saitama",
-              "played": 27,
-              "won": 18,
-              "lost": 9,
-              "win_pct": ".667",
-              "gb": "2"
-            },
-            {
-              "rank": 2,
-              "team_id": "b2_niigata",
-              "team": "新潟アルビレックスBB",
-              "pref": "niigata",
-              "played": 29,
-              "won": 15,
-              "lost": 14,
-              "win_pct": ".517",
-              "gb": "5"
-            },
-            {
-              "rank": 2,
+              "rank": 3,
               "team_id": "b2_tokushima",
               "team": "徳島ガンバロウズ",
               "pref": "tokushima",
@@ -4049,51 +3983,62 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "0.5"
             },
             {
-              "rank": 2,
-              "team_id": "b2_fukuoka",
-              "team": "ライジングゼファー福岡",
-              "pref": "fukuoka",
-              "played": 27,
-              "won": 14,
-              "lost": 13,
-              "win_pct": ".519",
-              "gb": "4"
-            },
-            {
-              "rank": 3,
-              "team_id": "b2_fukushima",
-              "team": "福島ファイヤーボンズ",
-              "pref": "fukushima",
-              "played": 29,
-              "won": 16,
-              "lost": 13,
-              "win_pct": ".552",
-              "gb": "9.5"
-            },
-            {
-              "rank": 3,
-              "team_id": "b2_tachikawa",
-              "team": "立川ダイス",
+              "rank": 4,
+              "team_id": "b2_tubc",
+              "team": "東京ユナイテッドBC",
               "pref": "tokyo",
               "played": 29,
-              "won": 15,
-              "lost": 14,
-              "win_pct": ".517",
-              "gb": "6"
+              "won": 21,
+              "lost": 8,
+              "win_pct": ".724",
+              "gb": "--"
             },
             {
-              "rank": 3,
-              "team_id": "b2_fukui",
-              "team": "福井ブローウィンズ",
-              "pref": "fukui",
+              "rank": 5,
+              "team_id": "b2_yokohamaex",
+              "team": "横浜エクセレンス",
+              "pref": "kanagawa",
+              "played": 29,
+              "won": 20,
+              "lost": 9,
+              "win_pct": ".690",
+              "gb": "--"
+            },
+            {
+              "rank": 6,
+              "team_id": "b2_saitama",
+              "team": "さいたまブロンコス",
+              "pref": "saitama",
               "played": 27,
-              "won": 12,
-              "lost": 15,
-              "win_pct": ".444",
-              "gb": "7"
+              "won": 18,
+              "lost": 9,
+              "win_pct": ".667",
+              "gb": "2"
             },
             {
-              "rank": 3,
+              "rank": 7,
+              "team_id": "b2_iwate",
+              "team": "岩手ビッグブルズ",
+              "pref": "iwate",
+              "played": 29,
+              "won": 19,
+              "lost": 10,
+              "win_pct": ".655",
+              "gb": "6.5"
+            },
+            {
+              "rank": 8,
+              "team_id": "b2_kumamoto",
+              "team": "熊本ヴォルターズ",
+              "pref": "kumamoto",
+              "played": 29,
+              "won": 19,
+              "lost": 10,
+              "win_pct": ".655",
+              "gb": "--"
+            },
+            {
+              "rank": 9,
               "team_id": "b2_shizuoka",
               "team": "ベルテックス静岡",
               "pref": "shizuoka",
@@ -4104,51 +4049,7 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "4.5"
             },
             {
-              "rank": 3,
-              "team_id": "b2_kagoshima",
-              "team": "鹿児島レブナイズ",
-              "pref": "kagoshima",
-              "played": 27,
-              "won": 11,
-              "lost": 16,
-              "win_pct": ".407",
-              "gb": "7"
-            },
-            {
-              "rank": 4,
-              "team_id": "b2_aomori",
-              "team": "青森ワッツ",
-              "pref": "aomori",
-              "played": 30,
-              "won": 5,
-              "lost": 25,
-              "win_pct": ".167",
-              "gb": "21"
-            },
-            {
-              "rank": 4,
-              "team_id": "b2_hachioji",
-              "team": "東京八王子ビートレインズ",
-              "pref": "tokyo",
-              "played": 29,
-              "won": 10,
-              "lost": 19,
-              "win_pct": ".345",
-              "gb": "11"
-            },
-            {
-              "rank": 4,
-              "team_id": "b2_kanazawa",
-              "team": "金沢武士団",
-              "pref": "ishikawa",
-              "played": 27,
-              "won": 11,
-              "lost": 16,
-              "win_pct": ".407",
-              "gb": "8"
-            },
-            {
-              "rank": 4,
+              "rank": 10,
               "team_id": "b2_fenagoya",
               "team": "ファイティングイーグルス名古屋",
               "pref": "aichi",
@@ -4159,7 +4060,84 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "5"
             },
             {
-              "rank": 4,
+              "rank": 11,
+              "team_id": "b2_fukushima",
+              "team": "福島ファイヤーボンズ",
+              "pref": "fukushima",
+              "played": 29,
+              "won": 16,
+              "lost": 13,
+              "win_pct": ".552",
+              "gb": "9.5"
+            },
+            {
+              "rank": 12,
+              "team_id": "b2_fukuoka",
+              "team": "ライジングゼファー福岡",
+              "pref": "fukuoka",
+              "played": 27,
+              "won": 14,
+              "lost": 13,
+              "win_pct": ".519",
+              "gb": "4"
+            },
+            {
+              "rank": 13,
+              "team_id": "b2_tachikawa",
+              "team": "立川ダイス",
+              "pref": "tokyo",
+              "played": 29,
+              "won": 15,
+              "lost": 14,
+              "win_pct": ".517",
+              "gb": "6"
+            },
+            {
+              "rank": 14,
+              "team_id": "b2_niigata",
+              "team": "新潟アルビレックスBB",
+              "pref": "niigata",
+              "played": 29,
+              "won": 15,
+              "lost": 14,
+              "win_pct": ".517",
+              "gb": "5"
+            },
+            {
+              "rank": 15,
+              "team_id": "b2_fukui",
+              "team": "福井ブローウィンズ",
+              "pref": "fukui",
+              "played": 27,
+              "won": 12,
+              "lost": 15,
+              "win_pct": ".444",
+              "gb": "7"
+            },
+            {
+              "rank": 16,
+              "team_id": "b2_kanazawa",
+              "team": "金沢武士団",
+              "pref": "ishikawa",
+              "played": 27,
+              "won": 11,
+              "lost": 16,
+              "win_pct": ".407",
+              "gb": "8"
+            },
+            {
+              "rank": 17,
+              "team_id": "b2_kagoshima",
+              "team": "鹿児島レブナイズ",
+              "pref": "kagoshima",
+              "played": 27,
+              "won": 11,
+              "lost": 16,
+              "win_pct": ".407",
+              "gb": "7"
+            },
+            {
+              "rank": 18,
               "team_id": "b2_ehime",
               "team": "愛媛オレンジバイキングス",
               "pref": "ehime",
@@ -4170,29 +4148,29 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "7.5"
             },
             {
-              "rank": 5,
-              "team_id": "b2_yamagata",
-              "team": "山形ワイヴァンズ",
-              "pref": "yamagata",
-              "played": 29,
-              "won": 3,
-              "lost": 26,
-              "win_pct": ".103",
-              "gb": "22.5"
-            },
-            {
-              "rank": 5,
-              "team_id": "b2_tokyoz",
-              "team": "アースフレンズ東京Z",
-              "pref": "tokyo",
+              "rank": 19,
+              "team_id": "b2_kagawa",
+              "team": "香川ファイブアローズ",
+              "pref": "kagawa",
               "played": 31,
-              "won": 9,
-              "lost": 22,
-              "win_pct": ".290",
-              "gb": "13"
+              "won": 12,
+              "lost": 19,
+              "win_pct": ".387",
+              "gb": "8"
             },
             {
-              "rank": 5,
+              "rank": 20,
+              "team_id": "b2_hachioji",
+              "team": "東京八王子ビートレインズ",
+              "pref": "tokyo",
+              "played": 29,
+              "won": 10,
+              "lost": 19,
+              "win_pct": ".345",
+              "gb": "11"
+            },
+            {
+              "rank": 21,
               "team_id": "b2_gifu",
               "team": "岐阜スゥープス",
               "pref": "gifu",
@@ -4203,7 +4181,18 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "11.5"
             },
             {
-              "rank": 5,
+              "rank": 22,
+              "team_id": "b2_tokyoz",
+              "team": "アースフレンズ東京Z",
+              "pref": "tokyo",
+              "played": 31,
+              "won": 9,
+              "lost": 22,
+              "win_pct": ".290",
+              "gb": "13"
+            },
+            {
+              "rank": 23,
               "team_id": "b2_nara",
               "team": "バンビシャス奈良",
               "pref": "nara",
@@ -4214,15 +4203,26 @@ window.PSS_FALLBACK_STANDINGS = {
               "gb": "15.5"
             },
             {
-              "rank": 5,
-              "team_id": "b2_kagawa",
-              "team": "香川ファイブアローズ",
-              "pref": "kagawa",
-              "played": 31,
-              "won": 12,
-              "lost": 19,
-              "win_pct": ".387",
-              "gb": "8"
+              "rank": 24,
+              "team_id": "b2_aomori",
+              "team": "青森ワッツ",
+              "pref": "aomori",
+              "played": 30,
+              "won": 5,
+              "lost": 25,
+              "win_pct": ".167",
+              "gb": "21"
+            },
+            {
+              "rank": 25,
+              "team_id": "b2_yamagata",
+              "team": "山形ワイヴァンズ",
+              "pref": "yamagata",
+              "played": 29,
+              "won": 3,
+              "lost": 26,
+              "win_pct": ".103",
+              "gb": "22.5"
             }
           ]
         }
@@ -4233,7 +4233,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "central": {
           "season": "2026シーズン最終順位",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -4322,7 +4322,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "pacific": {
           "season": "2026シーズン最終順位",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -4415,7 +4415,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "we": {
           "season": "2026-27シーズン（第11節終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -4580,7 +4580,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d1": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -4717,7 +4717,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d2": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -4830,7 +4830,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d3": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -4923,7 +4923,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "men": {
           "season": "2026-27シーズン（12月6日終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -5060,7 +5060,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "women": {
           "season": "2026-27シーズン（12月6日時点・東西総合勝率順）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -5223,7 +5223,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "men": {
           "season": "2026-27 SV.LEAGUE GROWTH（11月28日時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -5327,7 +5327,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "women": {
           "season": "2026-27 SV.LEAGUE GROWTH（12月6日終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
@@ -5581,7 +5581,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "asia": {
           "season": "2026-27シーズン（12月上旬時点）",
           "status": "active",
-          "source_updated_at": "2026-12-27",
+          "source_updated_at": "2026-12-28",
           "columns": [
             "rank",
             "team",
