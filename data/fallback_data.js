@@ -2896,14 +2896,14 @@ window.PSS_FALLBACK_MASTER = {
 
 window.PSS_FALLBACK_STANDINGS = {
   "updated_at": "2026-12-28",
-  "updated_at_jst": "2026-12-28 00:48 JST",
+  "updated_at_jst": "2026-12-28 01:01 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
     "jleague": {
       "divisions": {
         "j1": {
-          "season": "2026/27シーズン（12月上旬時点）",
+          "season": "2026/27シーズン",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -3160,7 +3160,7 @@ window.PSS_FALLBACK_STANDINGS = {
           ]
         },
         "j2": {
-          "season": "2026/27シーズン（第21節終了時点）",
+          "season": "2026/27シーズン",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -3417,7 +3417,7 @@ window.PSS_FALLBACK_STANDINGS = {
           ]
         },
         "j3": {
-          "season": "2026/27シーズン（第21節終了時点）",
+          "season": "2026/27シーズン",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -3678,7 +3678,7 @@ window.PSS_FALLBACK_STANDINGS = {
     "bleague": {
       "divisions": {
         "b1": {
-          "season": "2026-27 B.PREMIER（12月9日時点・東西総合勝率順）",
+          "season": "2026-27 B.PREMIER（東西総合勝率順）",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -3980,7 +3980,7 @@ window.PSS_FALLBACK_STANDINGS = {
           ]
         },
         "b2": {
-          "season": "2026-27 B.ONE（12月上旬時点・総合勝率順）",
+          "season": "2026-27 B.ONE（総合勝率順）",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -4457,7 +4457,7 @@ window.PSS_FALLBACK_STANDINGS = {
     "weleague": {
       "divisions": {
         "we": {
-          "season": "2026-27シーズン（第11節終了時点）",
+          "season": "2026-27シーズン",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -5102,7 +5102,7 @@ window.PSS_FALLBACK_STANDINGS = {
           ]
         },
         "women": {
-          "season": "2026-27シーズン（12月6日時点・東西総合勝率順）",
+          "season": "2026-27シーズン（東西総合勝率順）",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -5265,7 +5265,7 @@ window.PSS_FALLBACK_STANDINGS = {
     "vleague": {
       "divisions": {
         "men": {
-          "season": "2026-27 SV.LEAGUE GROWTH（11月28日時点）",
+          "season": "2026-27 SV.LEAGUE GROWTH",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
@@ -5623,7 +5623,7 @@ window.PSS_FALLBACK_STANDINGS = {
     "alhockey": {
       "divisions": {
         "asia": {
-          "season": "2026-27シーズン（12月上旬時点）",
+          "season": "2026-27シーズン",
           "status": "active",
           "source_updated_at": "2026-12-28",
           "columns": [
