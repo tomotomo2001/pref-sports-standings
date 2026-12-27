@@ -364,12 +364,12 @@
     { "id": "svw_okayama", "name": "岡山シーガルズ", "aliases": ["岡山"], "league": "svleague", "division": "women", "pref": "okayama", "pref_name": "岡山県" },
     { "id": "svw_hisamitsu", "name": "SAGA久光スプリングス", "aliases": ["SAGA久光"], "league": "svleague", "division": "women", "pref": "saga", "pref_name": "佐賀県" },
 
-    { "id": "vm_tsukuba", "name": "つくばユナイテッドSun GAIA", "aliases": ["つくば"], "league": "vleague", "division": "men", "pref": "ibaraki", "pref_name": "茨城県" },
+    { "id": "vm_tsukuba", "name": "つくばユナイテッドSun GAIA", "aliases": ["つくば", "サンガイア"], "league": "vleague", "division": "men", "pref": "ibaraki", "pref_name": "茨城県" },
     { "id": "vm_tochigi", "name": "レーヴィス栃木", "aliases": ["R栃木"], "league": "vleague", "division": "men", "pref": "tochigi", "pref_name": "栃木県" },
     { "id": "vm_chiba", "name": "千葉ドット", "aliases": ["千葉ZELVA", "千葉"], "league": "vleague", "division": "men", "pref": "chiba", "pref_name": "千葉県" },
     { "id": "vm_fujitsu", "name": "富士通カワサキレッドスピリッツ", "aliases": ["富士通"], "league": "vleague", "division": "men", "pref": "kanagawa", "pref_name": "神奈川県" },
-    { "id": "vm_aisin", "name": "アイシンティルマーレ碧南", "aliases": ["アイシン"], "league": "vleague", "division": "men", "pref": "aichi", "pref_name": "愛知県" },
-    { "id": "vm_mie", "name": "ヴィアティン三重・四日市", "aliases": ["ヴィアティン四日市", "ヴィアティン三重"], "league": "vleague", "division": "men", "pref": "mie", "pref_name": "三重県" },
+    { "id": "vm_aisin", "name": "アイシンティルマーレ碧南", "aliases": ["アイシン", "T碧南", "Ｔ碧南"], "league": "vleague", "division": "men", "pref": "aichi", "pref_name": "愛知県" },
+    { "id": "vm_mie", "name": "ヴィアティン三重・四日市", "aliases": ["ヴィアティン四日市", "ヴィアティン三重", "V四日市"], "league": "vleague", "division": "men", "pref": "mie", "pref_name": "三重県" },
     { "id": "vm_kubota", "name": "クボタスピアーズ大阪", "aliases": ["クボタ"], "league": "vleague", "division": "men", "pref": "osaka", "pref_name": "大阪府" },
     { "id": "vm_kinden", "name": "きんでんトリニティーブリッツ", "aliases": ["きんでん"], "league": "vleague", "division": "men", "pref": "osaka", "pref_name": "大阪府" },
 
