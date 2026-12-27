@@ -323,7 +323,7 @@ def extract_rows_from_tables(
 
             matched_team = None
             team_col_idx = -1
-            for idx, txt in enumerate(cells[:4]):
+            for idx, txt in enumerate(cells[:5]):
                 t = match_team(txt, matcher)
                 if t is not None:
                     matched_team = t
@@ -345,8 +345,22 @@ def extract_rows_from_tables(
                 seen_team_ids.add(matched_team["id"])
                 merged_rows.append(row_obj)
 
-    # 順位昇順で整列し直す
-    merged_rows.sort(key=lambda r: r["rank"])
+    # Bリーグは複数地区テーブルが混ざるため、勝率降順で総合順位を振り直す
+    if parser_kind == "win_pct_gb":
+        def pct_key(r: Dict[str, Any]) -> Tuple[float, int, int]:
+            try:
+                pct = float(r.get("win_pct", ".000"))
+            except (TypeError, ValueError):
+                pct = 0.0
+            return (pct, int(r.get("won", 0)), -int(r.get("lost", 0)))
+
+        merged_rows.sort(key=pct_key, reverse=True)
+        for i, row in enumerate(merged_rows, start=1):
+            row["rank"] = i
+    else:
+        # 他競技は順位昇順で整列し直す
+        merged_rows.sort(key=lambda r: r["rank"])
+
     return merged_rows
 
 
