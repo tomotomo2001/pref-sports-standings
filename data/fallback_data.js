@@ -2529,7 +2529,8 @@ window.PSS_FALLBACK_MASTER = {
       "id": "vm_tsukuba",
       "name": "つくばユナイテッドSun GAIA",
       "aliases": [
-        "つくば"
+        "つくば",
+        "サンガイア"
       ],
       "league": "vleague",
       "division": "men",
@@ -2574,7 +2575,9 @@ window.PSS_FALLBACK_MASTER = {
       "id": "vm_aisin",
       "name": "アイシンティルマーレ碧南",
       "aliases": [
-        "アイシン"
+        "アイシン",
+        "T碧南",
+        "Ｔ碧南"
       ],
       "league": "vleague",
       "division": "men",
@@ -2586,7 +2589,8 @@ window.PSS_FALLBACK_MASTER = {
       "name": "ヴィアティン三重・四日市",
       "aliases": [
         "ヴィアティン四日市",
-        "ヴィアティン三重"
+        "ヴィアティン三重",
+        "V四日市"
       ],
       "league": "vleague",
       "division": "men",
@@ -2892,7 +2896,7 @@ window.PSS_FALLBACK_MASTER = {
 
 window.PSS_FALLBACK_STANDINGS = {
   "updated_at": "2026-12-27",
-  "updated_at_jst": "2026-12-27 23:38 JST",
+  "updated_at_jst": "2026-12-27 23:48 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -5219,7 +5223,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "men": {
           "season": "2026-27 SV.LEAGUE GROWTH（11月28日時点）",
           "status": "active",
-          "source_updated_at": "2026-12-11",
+          "source_updated_at": "2026-12-27",
           "columns": [
             "rank",
             "team",
@@ -5235,88 +5239,88 @@ window.PSS_FALLBACK_STANDINGS = {
               "team_id": "vm_mie",
               "team": "ヴィアティン三重・四日市",
               "pref": "mie",
-              "played": 9,
-              "won": 8,
-              "lost": 1,
-              "win_pct": ".889",
-              "points": 22
+              "played": 16,
+              "won": 13,
+              "lost": 3,
+              "win_pct": ".810",
+              "points": 38
             },
             {
               "rank": 2,
-              "team_id": "vm_fujitsu",
-              "team": "富士通カワサキレッドスピリッツ",
-              "pref": "kanagawa",
-              "played": 9,
-              "won": 6,
-              "lost": 3,
-              "win_pct": ".667",
-              "points": 16
-            },
-            {
-              "rank": 3,
               "team_id": "vm_kubota",
               "team": "クボタスピアーズ大阪",
               "pref": "osaka",
-              "played": 8,
-              "won": 5,
-              "lost": 3,
-              "win_pct": ".625",
-              "points": 15
+              "played": 14,
+              "won": 10,
+              "lost": 4,
+              "win_pct": ".710",
+              "points": 29
+            },
+            {
+              "rank": 3,
+              "team_id": "vm_fujitsu",
+              "team": "富士通カワサキレッドスピリッツ",
+              "pref": "kanagawa",
+              "played": 16,
+              "won": 11,
+              "lost": 5,
+              "win_pct": ".690",
+              "points": 30
             },
             {
               "rank": 4,
               "team_id": "vm_chiba",
               "team": "千葉ドット",
               "pref": "chiba",
-              "played": 9,
-              "won": 4,
-              "lost": 5,
-              "win_pct": ".444",
-              "points": 13
+              "played": 16,
+              "won": 9,
+              "lost": 7,
+              "win_pct": ".560",
+              "points": 28
             },
             {
               "rank": 5,
               "team_id": "vm_aisin",
               "team": "アイシンティルマーレ碧南",
               "pref": "aichi",
-              "played": 8,
-              "won": 3,
-              "lost": 5,
-              "win_pct": ".375",
-              "points": 12
+              "played": 14,
+              "won": 7,
+              "lost": 7,
+              "win_pct": ".500",
+              "points": 23
             },
             {
               "rank": 6,
-              "team_id": "vm_tsukuba",
-              "team": "つくばユナイテッドSun GAIA",
-              "pref": "ibaraki",
-              "played": 7,
-              "won": 2,
-              "lost": 5,
-              "win_pct": ".286",
-              "points": 6
+              "team_id": "vm_tochigi",
+              "team": "レーヴィス栃木",
+              "pref": "tochigi",
+              "played": 14,
+              "won": 4,
+              "lost": 10,
+              "win_pct": ".290",
+              "points": 11
             },
             {
               "rank": 7,
               "team_id": "vm_kinden",
               "team": "きんでんトリニティーブリッツ",
               "pref": "osaka",
-              "played": 7,
+              "played": 12,
               "won": 2,
-              "lost": 5,
-              "win_pct": ".286",
-              "points": 5
+              "lost": 10,
+              "win_pct": ".170",
+              "points": 9
             },
             {
               "rank": 8,
-              "team_id": "vm_tochigi",
-              "team": "レーヴィス栃木",
-              "pref": "tochigi",
-              "played": 5,
-              "won": 1,
-              "lost": 4,
-              "win_pct": ".200",
-              "points": 4
+              "team_id": "vm_tsukuba",
+              "team": "つくばユナイテッドSun GAIA",
+              "pref": "ibaraki",
+              "played": 14,
+              "won": 2,
+              "lost": 12,
+              "win_pct": ".140",
+              "points": 6
             }
           ]
         },
