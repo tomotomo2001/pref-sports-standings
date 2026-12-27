@@ -318,6 +318,12 @@ def extract_rows_from_tables(
                 unicodedata.normalize("NFKC", td.get_text(" ", strip=True))
                 for td in tr.find_all(["td", "th"])
             ]
+            # ▼ デバッグ出力（bleague/b1の8位・9位周辺を確認）
+            if parser_kind == "win_pct_gb" and any(
+                k in " ".join(cells) for k in ("宇都宮", "茨城", "島根", "滋賀")
+            ):
+                print(f"[DEBUG b1] len={len(cells)} cells={cells[:8]}")
+
             if len(cells) < 4:
                 continue
 
@@ -662,97 +668,4 @@ def main() -> int:
     args = parser.parse_args()
 
     now_jst = datetime.now(JST)
-    today_str = now_jst.strftime("%Y-%m-%d")
-    now_jst_label = now_jst.strftime("%Y-%m-%d %H:%M JST")
-
-    print(f"=== 順位データ自動更新開始: {now_jst_label} ===")
-
-    # マスターデータと既存順位データの読み込み
-    if not MASTER_PATH.exists() or not STANDINGS_PATH.exists():
-        print("[FATAL] data/teams_master.json または data/standings_data.json が見つかりません。")
-        return 1
-
-    with MASTER_PATH.open("r", encoding="utf-8") as f:
-        master_data = json.load(f)
-
-    with STANDINGS_PATH.open("r", encoding="utf-8") as f:
-        standings_data = json.load(f)
-
-    # 同一URLの重複アクセスを避ける簡易キャッシュ
-    soup_cache: Dict[str, BeautifulSoup] = {}
-
-    updated_count = 0
-    kept_count = 0
-
-    for src in LEAGUE_SOURCES:
-        league_id = src["league"]
-        div_id = src["division"]
-        if args.league and league_id != args.league:
-            continue
-
-        label = f"{league_id}/{div_id}"
-        try:
-            url = src["url"]
-            if url not in soup_cache:
-                soup_cache[url] = fetch_html(url)
-            soup = soup_cache[url]
-
-            matcher = build_team_matcher(master_data, league_id, div_id)
-            rows = extract_rows_from_tables(soup, matcher, src["parser"])
-            is_valid, reason = validate_division_rows(rows, src["min_teams"])
-
-            if not is_valid:
-                print(f"[KEEP] {label}: {reason}")
-                kept_count += 1
-                continue
-
-            # 正常データのみ安全に更新
-            standings_data.setdefault("leagues", {}).setdefault(
-                league_id, {}
-            ).setdefault("divisions", {})
-            existing_div = standings_data["leagues"][league_id]["divisions"].get(
-                div_id, {}
-            )
-            standings_data["leagues"][league_id]["divisions"][div_id] = {
-                "season": existing_div.get("season", f"{now_jst.year}シーズン"),
-                "status": "active",
-                "source_updated_at": today_str,
-                "columns": src["columns"],
-                "standings": rows,
-            }
-            updated_count += 1
-            print(f"[OK]   {label}: {len(rows)}チーム取得・更新成功")
-
-        except Exception as exc:
-            # 1つのリーグで通信エラー・HTML変更が発生しても他リーグを絶対止めない
-            print(f"[KEEP] {label}: 取得失敗のため前回データを保持 ({type(exc).__name__}: {exc})")
-            kept_count += 1
-
-    print(f"=== 集計結果: 更新成功 {updated_count}件 / 前回保持 {kept_count}件 ===")
-
-    # 正常更新が1件以上あった場合のみ updated_at を日本時間の現在日付へ更新
-    if updated_count > 0:
-        standings_data["updated_at"] = today_str
-        standings_data["updated_at_jst"] = now_jst_label
-
-        if args.dry_run:
-            print("[DRY-RUN] --dry-run 指定のため standings_data.json / fallback_data.js への書き込みをスキップしました。")
-        else:
-            # 一時ファイルへ書き出してからアトミック置換（ファイル破損を防止）
-            tmp_path = STANDINGS_PATH.with_suffix(".json.tmp")
-            with tmp_path.open("w", encoding="utf-8") as f:
-                json.dump(standings_data, f, ensure_ascii=False, indent=2)
-                f.write("\n")
-            os.replace(tmp_path, STANDINGS_PATH)
-            # file:// 直開き用フォールバックJSも同時更新
-            write_fallback_js(master_data, standings_data)
-            print(f"[SAVED] data/standings_data.json および data/fallback_data.js を更新しました (updated_at: {today_str})")
-    else:
-        print("[INFO] 正常に更新されたディビジョンが0件だったため、既存JSONと updated_at を無変更のまま保護しました。")
-
-    # フェイルセーフ運用として一部・全部保持でもワークフロー自体は正常終了(0)にする
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    today_str = now_jst.
