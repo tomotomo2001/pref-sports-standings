@@ -2895,8 +2895,8 @@ window.PSS_FALLBACK_MASTER = {
 };
 
 window.PSS_FALLBACK_STANDINGS = {
-  "updated_at": "2026-12-28",
-  "updated_at_jst": "2026-12-28 03:29 JST",
+  "updated_at": "2026-12-29",
+  "updated_at_jst": "2026-12-29 03:38 JST",
   "schema_version": "1.1",
   "note": "2026年12月11日時点（2026-27シーズン最新・NPBは2026最終順位・リーグワンは12/12開幕直前）の実在最新順位データです。",
   "leagues": {
@@ -2905,7 +2905,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j1": {
           "season": "2026/27シーズン",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -3162,7 +3162,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j2": {
           "season": "2026/27シーズン",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -3419,7 +3419,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "j3": {
           "season": "2026/27シーズン",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -3680,7 +3680,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "b1": {
           "season": "2026-27 B.PREMIER（東西総合勝率順）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -3982,7 +3982,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "b2": {
           "season": "2026-27 B.ONE（総合勝率順）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -4277,7 +4277,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "central": {
           "season": "2026シーズン最終順位",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -4366,7 +4366,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "pacific": {
           "season": "2026シーズン最終順位",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -4459,7 +4459,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "we": {
           "season": "2026-27シーズン",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -4624,7 +4624,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d1": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -4761,7 +4761,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d2": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -4874,7 +4874,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "d3": {
           "season": "2026-27シーズン（12月12日開幕前）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -4967,7 +4967,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "men": {
           "season": "2026-27シーズン（12月6日終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -5104,7 +5104,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "women": {
           "season": "2026-27シーズン（東西総合勝率順）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -5267,7 +5267,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "men": {
           "season": "2026-27 SV.LEAGUE GROWTH",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -5371,7 +5371,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "women": {
           "season": "2026-27 SV.LEAGUE GROWTH（12月6日終了時点）",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
@@ -5625,7 +5625,7 @@ window.PSS_FALLBACK_STANDINGS = {
         "asia": {
           "season": "2026-27シーズン",
           "status": "active",
-          "source_updated_at": "2026-12-28",
+          "source_updated_at": "2026-12-29",
           "columns": [
             "rank",
             "team",
